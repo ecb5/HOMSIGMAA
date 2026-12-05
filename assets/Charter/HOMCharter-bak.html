@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HOM-SIGMAA Charter</title>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=Inter:wght@400;500;600&amp;display=swap">
+  <style>
+    /* Same base styles, colors and card look as HOMSIG-Webpage.html */
+    body { margin: 0; }
+    a { color: #0F5257; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav a { color: #1E2933; padding: 12px 14px; font-size: 15px; font-weight: 500; }
+    .card {
+      position: relative; overflow: hidden;
+      background: #FFFCF5; border: 1px solid #B3C0C7; border-radius: 12px;
+      padding: 26px 22px 22px;
+      box-shadow: 0 1px 0 rgba(30,41,51,.06), 0 12px 24px -16px rgba(30,41,51,.35);
+    }
+    .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--c, #0F5257); }
+    .grid .card:nth-child(3n+1) { --c: #0F5257; }
+    .grid .card:nth-child(3n+2) { --c: #8C4A10; }
+    .grid .card:nth-child(3n)   { --c: #2F3E78; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+    .banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 20px; padding: 12px 18px;
+      background: #FFFCF5; border: 1px solid #B3C0C7; border-left: 5px solid #0F5257; border-radius: 12px;
+      font-weight: 500;
+    }
+    .tl-date { font-weight: 600; font-size: 16px; margin: 0; color: var(--c, #0F5257); }
+    .talk h3 { font-family: Fraunces, serif; font-size: 20px; margin: 6px 0 2px; }
+    .talk p { margin: 8px 0 0; }
+    .talk .aff { margin-top: 0; color: #46515C; }
+    .talk .note { color: #8C4A10; font-weight: 500; }
+    .talk .muted { color: #46515C; }
+    .btn-sm {
+      display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px;
+      border-radius: 999px; background: #0F5257; color: #FFFCF5; font-weight: 600; font-size: 14px;
+    }
+    .btn-sm:hover { text-decoration: none; filter: brightness(1.15); }
+    .grant h2 { font-family: Fraunces, serif; font-weight: 600; font-size: 24px; margin: 0 0 10px; }
+    .grant p { margin: 10px 0 0; }
+    .grant .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn-alt { background: transparent; color: #0F5257; border: 2px solid #0F5257; }
+    .res h2 { font-family: Fraunces, serif; font-weight: 600; font-size: 24px; margin: 0 0 14px; }
+    .res ul { list-style: none; margin: 0; padding: 0; columns: 2 380px; column-gap: 32px; }
+    .res li { break-inside: avoid; padding: 8px 0; border-bottom: 1px solid #DCE3E6; }
+    .res .who { display: block; font-size: 14px; color: #46515C; }
+    .res a { font-weight: 500; }
+    .knowl-btn {
+      display: block; width: 100%; text-align: left; background: none; border: 0; padding: 4px 0;
+      font: inherit; font-weight: 600; color: #0F5257; cursor: pointer;
+    }
+    .knowl-btn:hover { text-decoration: underline; }
+    .knowl-btn:focus-visible { outline: 3px solid #B36A00; outline-offset: 2px; }
+    .knowl-top { font-family: Fraunces, serif; font-size: 24px; }
+    .chev { display: inline-block; width: 1.1em; }
+    .knowl-content { margin: 8px 0 8px 6px; padding-left: 16px; border-left: 3px solid var(--c, #0F5257); }
+    .knowl-content p { margin: 8px 0; }
+    .knowl-content ol { margin: 8px 0; padding-left: 26px; }
+    .knowl-content li { margin: 6px 0; }
+    .knowl-sub { margin: 6px 0; }
+    .knowl-sub > .knowl-btn { font-size: 17px; }
+    .tools { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
+    h2 { font-family: Fraunces, serif; font-weight: 600; font-size: 30px; margin: 0 0 20px; }
+  </style>
+</head>
+<body>
+  <div style="background: #D5DEE2; color: #1E2933; font-family: Inter, system-ui, sans-serif; line-height: 1.55; min-height: 100%;">
+
+    <header style="border-bottom: 1px solid #B3C0C7;">
+      <div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+        <a href="https://homsigmaa.net/" style="display: flex; align-items: center; gap: 12px; color: #1E2933;">
+          <span style="width: 40px; height: 40px; border-radius: 50%; background: #0F5257; color: #FFFCF5; display: flex; align-items: center; justify-content: center; font-family: Fraunces, serif; font-size: 22px;">Σ</span>
+          <span>
+            <span style="display: block; font-family: Fraunces, serif; font-weight: 600; font-size: 40px; line-height: 1.1;">HOM-SIGMAA</span>
+            <span style="display: block; font-size: 24px; color: #46515C;">The History of Mathematics Special Interest Group of the MAA</span>
+          </span>
+        </a>
+        <nav class="nav" style="display: flex; flex-wrap: wrap; align-items: center;">
+          <a href="./HOMSIGMAA_Officers.html">About</a>
+          <a href="./hom-speaker-series.html">Programs</a>
+          <a href="./hom-resources.html">Resources</a>
+          <a href="./hom-newsletters.html">News and community</a>
+        </nav>
+      </div>
+    </header>
+
+    <main style="max-width: 1160px; margin: 0 auto; padding: 40px 24px 56px;">
+      <h1 style="font-family: Fraunces, serif; font-weight: 600; font-size: 34px; line-height: 1.15; margin: 0 0 24px;">Charter of the Special Interest Group of the MAA on History of Mathematics</h1>
+
+      <div class="tools">
+        <button type="button" class="btn-sm" id="expandAll" style="border: 0; cursor: pointer;">Expand all</button>
+        <button type="button" class="btn-sm btn-alt" id="collapseAll" style="cursor: pointer;">Collapse all</button>
+        <a class="btn-sm" href="./HOMCharter.pdf">Open the charter PDF</a>
+      </div>
+
+      <div class="grid" style="grid-template-columns: 1fr;">
+      <section class="card res">
+        <div class="knowl">
+          <button type="button" class="knowl-btn knowl-top" aria-expanded="false" aria-controls="k-a1"><span class="chev" aria-hidden="true">▸</span> Article I — Identification</button>
+          <div class="knowl-content" id="k-a1" hidden>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a1-s1"><span class="chev" aria-hidden="true">▸</span> Section 1</button>
+          <div class="knowl-content" id="k-a1-s1" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <p>The group’s official name is the Special Interest Group of the Mathematical Association of America on History of Mathematics, abbreviated HOM SIGMAA.</p>
+          </div>
+        </div>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a1-s2"><span class="chev" aria-hidden="true">▸</span> Section 2</button>
+          <div class="knowl-content" id="k-a1-s2" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <p>The purpose is to promote research in the history of mathematics and to support the use of history in teaching mathematics. Specific objectives:</p><ol type="a"><li>Encourage discussion among mathematicians, historians and mathematics educators at every level about the subject and its use in teaching.</li><li>Increase the role within the MAA of historians of mathematics and of mathematicians who research its history.</li><li>Improve the historical resources, curricular materials and services available to educators.</li><li>Offer a forum for developing and reforming curricula that use history in teaching.</li><li>Offer a forum for communication among mathematicians, historians and educators.</li></ol>
+          </div>
+        </div>
+          </div>
+        </div>
+      </section>
+      <section class="card res">
+        <div class="knowl">
+          <button type="button" class="knowl-btn knowl-top" aria-expanded="false" aria-controls="k-a2"><span class="chev" aria-hidden="true">▸</span> Article II — Activities</button>
+          <div class="knowl-content" id="k-a2" hidden>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a2-s1"><span class="chev" aria-hidden="true">▸</span> Section 1</button>
+          <div class="knowl-content" id="k-a2-s1" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <p>Activities include, but are not limited to:</p><ol type="a"><li>An annual meeting held alongside the Joint Mathematics Meetings.</li><li>A reception and special or contributed paper sessions at selected MAA meetings.</li><li>Running electronic services such as websites, list servers and electronic journals.</li><li>Publishing articles, news and other information of interest to members.</li></ol>
+          </div>
+        </div>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a2-s2"><span class="chev" aria-hidden="true">▸</span> Section 2 — Relationships with MAA activities</button>
+          <div class="knowl-content" id="k-a2-s2" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <p>The SIGMAA coordinates its activities and cooperates with groups inside and outside the MAA as appropriate.</p><ol type="a"><li>It coordinates with the MAA Subcommittee on the Instructional Use of the History of Mathematics, and with other MAA committees and SIGMAAs where suitable. It also shares information with other scholarly groups that support research in the history of mathematics and its use in teaching.</li><li>Unless the MAA Executive Committee approves in advance, the SIGMAA’s activities and publications must be presented as the SIGMAA’s own, not the MAA’s.</li><li>Each year it sends a report of its activities to the MAA Committee on SIGMAAs, with copies to the chair of its Coordinating Council.</li></ol>
+          </div>
+        </div>
+          </div>
+        </div>
+      </section>
+      <section class="card res">
+        <div class="knowl">
+          <button type="button" class="knowl-btn knowl-top" aria-expanded="false" aria-controls="k-a3"><span class="chev" aria-hidden="true">▸</span> Article III — Meetings</button>
+          <div class="knowl-content" id="k-a3" hidden>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a3-s1"><span class="chev" aria-hidden="true">▸</span> Section 1 — Frequency and place of meetings</button>
+          <div class="knowl-content" id="k-a3-s1" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <p>General membership meetings take place at the MAA’s January meeting. Other activities may be scheduled at the summer MAA meeting and at MAA Section meetings. Business may also be conducted electronically, provided a quorum is reached.</p>
+          </div>
+        </div>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a3-s2"><span class="chev" aria-hidden="true">▸</span> Section 2 — Conduct of meetings</button>
+          <div class="knowl-content" id="k-a3-s2" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <p>The Chair presides at the annual business meeting during the January Joint Mathematics Meetings. The Chair emails an agenda a month ahead and asks for more items, allows ample time for discussion, and seeks consensus. If there is none, the decision is made by a vote under Robert’s Rules of Order.</p><p>If the Executive Committee decides an issue needs the whole membership before the next general meeting, it can hold an electronic business meeting. The same quorum rule applies, discussion time is expected to be ample, and members get at least two weeks to vote.</p>
+          </div>
+        </div>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a3-s3"><span class="chev" aria-hidden="true">▸</span> Section 3</button>
+          <div class="knowl-content" id="k-a3-s3" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <p>A quorum, including at electronic meetings, is at least 20 members (or a simple majority of the membership, if that is fewer) and at least three officers.</p>
+          </div>
+        </div>
+          </div>
+        </div>
+      </section>
+      <section class="card res">
+        <div class="knowl">
+          <button type="button" class="knowl-btn knowl-top" aria-expanded="false" aria-controls="k-a4"><span class="chev" aria-hidden="true">▸</span> Article IV — Membership</button>
+          <div class="knowl-content" id="k-a4" hidden>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a4-s1"><span class="chev" aria-hidden="true">▸</span> Section 1</button>
+          <div class="knowl-content" id="k-a4-s1" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <p>Any MAA member may belong to the SIGMAA.</p>
+          </div>
+        </div>
+          </div>
+        </div>
+      </section>
+      <section class="card res">
+        <div class="knowl">
+          <button type="button" class="knowl-btn knowl-top" aria-expanded="false" aria-controls="k-a5"><span class="chev" aria-hidden="true">▸</span> Article V — Administration</button>
+          <div class="knowl-content" id="k-a5" hidden>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a5-s1"><span class="chev" aria-hidden="true">▸</span> Section 1 — Officers and Executive Committee</button>
+          <div class="knowl-content" id="k-a5-s1" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <p>The elected officers are the Chair, Program Coordinator, Prize Coordinator, Electronic Resources Coordinator and Secretary/Treasurer. These five make up the Executive Committee.</p><p>The immediate Past Chair advises the Executive Committee but does not vote.</p>
+          </div>
+        </div>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a5-s2"><span class="chev" aria-hidden="true">▸</span> Section 2 — Duties of officers</button>
+          <div class="knowl-content" id="k-a5-s2" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <ol type="a"><li>The Executive Committee carries out the members’ directives and handles day-to-day business.</li><li>The officers’ duties are:<ol type="i"><li><strong>Chair:</strong> presides at business meetings, organizes and directs the SIGMAA’s activities, and is its chief spokesperson. The Chair is the liaison with the MAA Committee on SIGMAAs and other organizations, and keeps members informed about the Executive Committee and the SIGMAA.</li><li><strong>Program Coordinator:</strong> gathers proposals from members for special sessions at the Joint Mathematics Meetings, workshops, conferences and the like, and brings them to the Executive Committee. For those it approves, the Coordinator works with the MAA Associate Secretary. Proposals are judged partly on whether they fit the missions of the SIGMAA and the MAA.</li><li><strong>Prize Coordinator:</strong> runs the annual Student Paper Contest, the Book Prize (and chairs its committee), and the Journal Article Prize (and chairs its committee).</li><li><strong>Electronic Resources Coordinator:</strong> spreads information to members, mainly electronically, and helps the Secretary/Treasurer with correspondence and with recording and sharing the SIGMAA’s activities.</li><li><strong>Secretary/Treasurer:</strong> keeps records of official meetings of the SIGMAA and its Executive Committee, and holds and pays out funds as the Executive Committee directs. Other duties include correspondence, written reports to the MAA, and responsibility for all finances and financial reports.</li></ol><p>Each officer also takes on other duties the Executive Committee assigns.</p></li><li>The Executive Committee decides by majority vote.</li><li>The Executive Committee may set up committees of at least two officers or members-at-large with powers it specifies. A majority of a committee decides its actions unless told otherwise, and the Executive Committee can change a committee’s size, members and powers at any time.</li></ol>
+          </div>
+        </div>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a5-s3"><span class="chev" aria-hidden="true">▸</span> Section 3 — Elections, appointments, and terms of office</button>
+          <div class="knowl-content" id="k-a5-s3" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <ol type="a"><li>The Executive Committee appoints a three-member Nominating Committee, chaired by the immediate Past Chair when possible, which seeks nominations and volunteers for future officers.</li><li>Officers are elected by electronic ballot. By October 1 the MAA emails a ballot link to the SIGMAA’s listserv, with voting open through October 31. Write-in votes are allowed, the candidate with the most votes wins, and ties are broken by a fair random device supervised by the MAA. Paper ballots are available only on request.</li><li>Executive Committee terms are three years, beginning at the end of the January Joint Mathematics Meetings, on a cycle that started in January 2009. The first Prize Coordinator served from January 2009 to January 2011.</li><li>If an office other than Chair becomes vacant mid-term, the Executive Committee, consulting the latest Nominating Committee, appoints a member to finish the term. If the Chair’s office becomes vacant, the Executive Committee appoints one of its own members (the Past Chair included) to finish the term, and fills any office that leaves vacant by the same rules.</li></ol>
+          </div>
+        </div>
+          </div>
+        </div>
+      </section>
+      <section class="card res">
+        <div class="knowl">
+          <button type="button" class="knowl-btn knowl-top" aria-expanded="false" aria-controls="k-a6"><span class="chev" aria-hidden="true">▸</span> Article VI — Finances</button>
+          <div class="knowl-content" id="k-a6" hidden>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a6-s1"><span class="chev" aria-hidden="true">▸</span> Section 1</button>
+          <div class="knowl-content" id="k-a6-s1" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <p>Each member pays an annual MAA dues supplement that helps fund the SIGMAA. The members set the amount, initially $10 a year, and the MAA Executive Committee decides how the money is collected and paid out.</p>
+          </div>
+        </div>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a6-s2"><span class="chev" aria-hidden="true">▸</span> Section 2</button>
+          <div class="knowl-content" id="k-a6-s2" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <p>By April 1 of the preceding year, the SIGMAA sends the chair of the MAA Budget Committee an expense budget for each calendar year. It covers projected costs of planned activities, such as receptions, space and equipment at meetings, and is subject to approval by the MAA Executive Committee.</p>
+          </div>
+        </div>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a6-s3"><span class="chev" aria-hidden="true">▸</span> Section 3</button>
+          <div class="knowl-content" id="k-a6-s3" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <p>The SIGMAA may ask the MAA for funding beyond dues. Every request must be backed by a budget for the proposed spending.</p>
+          </div>
+        </div>
+          </div>
+        </div>
+      </section>
+      <section class="card res">
+        <div class="knowl">
+          <button type="button" class="knowl-btn knowl-top" aria-expanded="false" aria-controls="k-a7"><span class="chev" aria-hidden="true">▸</span> Article VII — External Funding</button>
+          <div class="knowl-content" id="k-a7" hidden>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a7-s1"><span class="chev" aria-hidden="true">▸</span> Section 1</button>
+          <div class="knowl-content" id="k-a7-s1" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <p>No officer or member may apply for a grant, or sign a contract to support the SIGMAA’s activities or provide services, without written approval from the MAA president or the president’s designee. To seek outside funds, the SIGMAA coordinates with the MAA Subcommittee on Externally Funded Projects and follows the MAA’s standard procedures.</p>
+          </div>
+        </div>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a7-s2"><span class="chev" aria-hidden="true">▸</span> Section 2</button>
+          <div class="knowl-content" id="k-a7-s2" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <p>Neither the SIGMAA nor any of its officers or representatives may take on debts for the MAA, pledge its credit, or otherwise bind it.</p>
+          </div>
+        </div>
+          </div>
+        </div>
+      </section>
+      <section class="card res">
+        <div class="knowl">
+          <button type="button" class="knowl-btn knowl-top" aria-expanded="false" aria-controls="k-a8"><span class="chev" aria-hidden="true">▸</span> Article VIII — Changes</button>
+          <div class="knowl-content" id="k-a8" hidden>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a8-s1"><span class="chev" aria-hidden="true">▸</span> Section 1</button>
+          <div class="knowl-content" id="k-a8-s1" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <p>Changes to the charter can be proposed by a two-thirds vote, either of members present at a general meeting or of members voting electronically, as long as there is a quorum. Members must be notified electronically with at least a month for discussion, and the proposal then goes to the MAA Executive Committee for approval.</p>
+          </div>
+        </div>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a8-s2"><span class="chev" aria-hidden="true">▸</span> Section 2</button>
+          <div class="knowl-content" id="k-a8-s2" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <p>The MAA Executive Committee may also start changes, which must then be approved by the Board of Governors.</p>
+          </div>
+        </div>
+          </div>
+        </div>
+      </section>
+      <section class="card res">
+        <div class="knowl">
+          <button type="button" class="knowl-btn knowl-top" aria-expanded="false" aria-controls="k-a9"><span class="chev" aria-hidden="true">▸</span> Article IX — Dissolution</button>
+          <div class="knowl-content" id="k-a9" hidden>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a9-s1"><span class="chev" aria-hidden="true">▸</span> Section 1</button>
+          <div class="knowl-content" id="k-a9-s1" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <p>The SIGMAA is dissolved if it fails to keep at least 20 members for two consecutive years, or if a majority of the MAA Board of Governors votes to dissolve it.</p>
+          </div>
+        </div>
+        <div class="knowl knowl-sub">
+          <button type="button" class="knowl-btn" aria-expanded="false" aria-controls="k-a9-s2"><span class="chev" aria-hidden="true">▸</span> Section 2</button>
+          <div class="knowl-content" id="k-a9-s2" hidden>
+            <!-- Official wording can be pasted here in place of the summary. -->
+            <p>Any unspent funds go back to the MAA’s general fund.</p>
+          </div>
+        </div>
+          </div>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <footer style="max-width: 1160px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #46515C;">
+      <span><a href="./HOMSIGMAA_Officers.html">Governance</a> · <a href="https://homsigmaa.net/wp-content/uploads/2022/01/08_HOM_Charter_rev-1.pdf">Charter</a> · <a href="./HOMSIGMAA_Officers.html">Contact the officers</a> · <a href="./hom-student-paper-contest.html">Student paper contest archive</a></span>
+      <span>© 2026 HOM-SIGMAA</span>
+    </footer>
+  </div>
+<script>
+  // Knowls: each button shows or hides the text it controls, in place.
+  function setKnowl(btn, open) {
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.querySelector(".chev").textContent = open ? "▾" : "▸";
+    document.getElementById(btn.getAttribute("aria-controls")).hidden = !open;
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".knowl-btn");
+    if (btn) setKnowl(btn, btn.getAttribute("aria-expanded") !== "true");
+  });
+  function all(open) {
+    document.querySelectorAll(".knowl-btn").forEach(function (b) { setKnowl(b, open); });
+  }
+  document.getElementById("expandAll").addEventListener("click", function () { all(true); });
+  document.getElementById("collapseAll").addEventListener("click", function () { all(false); });
+</script>
+</body>
+</html>

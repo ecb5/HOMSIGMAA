@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report an Upcoming HoM Event</title>
+<style>
+  :root {
+    --bg: #f3f5f2;
+    --surface: #ffffff;
+    --ink: #1d2a24;
+    --muted: #5a6a62;
+    --line: #c5cfc8;
+    --accent: #1f5c4a;
+    --accent-ink: #ffffff;
+    --focus: #b36a00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141a17;
+      --surface: #1c2420;
+      --ink: #e6ece8;
+      --muted: #9aaba2;
+      --line: #35443c;
+      --accent: #6fcfae;
+      --accent-ink: #0f2019;
+      --focus: #ffb84d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  form {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px;
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  .send {
+    display: block;
+    width: 100%;
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .send:hover { filter: brightness(1.08); }
+  .pdf {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    font: inherit;
+    font-weight: 600;
+    color: #5c1a14;
+    background: #f8d7d4;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .pdf:hover { filter: brightness(0.95); }
+  .note { margin: 0 0 12px; font-size: 0.95rem; color: var(--muted); }
+  label { display: block; margin-bottom: 18px; font-weight: 600; }
+  label small { font-weight: 400; color: var(--muted); }
+  input, textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    font: inherit;
+    font-weight: 400;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  textarea { resize: vertical; }
+  input:focus-visible, textarea:focus-visible, .send:focus-visible, .pdf:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+  #status { margin: 0 0 20px; color: var(--muted); min-height: 1.5em; }
+</style>
+</head>
+<body>
+
+<form id="eventForm" novalidate>
+  <h1>Report an Upcoming HoM Event</h1>
+
+  <button type="submit" class="send">Send to budboman@gmail.com</button>
+  <p class="note">If the “Send” button (above) doesn’t work for you click the “Download” button below, and email the resulting pdf file.</p>
+  <button type="button" class="pdf" id="pdfBtn">Render as PDF</button>
+  <p id="status" role="status"></p>
+
+  <label>Event title
+    <input type="text" name="title" required>
+  </label>
+
+  <div class="row">
+    <label>Date
+      <input type="date" name="date" required>
+    </label>
+    <label>Time
+      <input type="time" name="time" required>
+    </label>
+  </div>
+
+  <label>Location
+    <input type="text" name="location" required>
+  </label>
+
+  <label>Short description
+    <textarea name="description" rows="4" required></textarea>
+  </label>
+
+  <label>Organizer names and contact information
+    <small>Include a phone number or email for each organizer.</small>
+    <textarea name="organizers" rows="3" required></textarea>
+  </label>
+
+  <label>Additional information
+    <textarea name="additional" rows="4"></textarea>
+  </label>
+</form>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  var RECIPIENT = "budboman@gmail.com";
+  var form = document.getElementById("eventForm");
+  var statusEl = document.getElementById("status");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      statusEl.textContent = "Fill in the required fields, then send again.";
+      return;
+    }
+    var f = form.elements;
+    var lines = [
+      "Event title: " + f.title.value,
+      "Date: " + f.date.value,
+      "Time: " + f.time.value,
+      "Location: " + f.location.value,
+      "",
+      "Short description:",
+      f.description.value,
+      "",
+      "Organizers and contact information:",
+      f.organizers.value,
+      "",
+      "Additional information:",
+      f.additional.value || "(none)"
+    ];
+    var subject = "HoM Event: " + f.title.value + " (" + f.date.value + ")";
+    window.location.href = "mailto:" + RECIPIENT +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(lines.join("\r\n"));
+    statusEl.textContent = "Your email app should open with the details filled in. Press Send there to finish.";
+  });
+
+  document.getElementById("pdfBtn").addEventListener("click", function () {
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      statusEl.textContent = "Fill in the required fields, then download the PDF.";
+      return;
+    }
+    if (!window.jspdf) {
+      statusEl.textContent = "The PDF tool could not load. Check your connection and try again.";
+      return;
+    }
+    var f = form.elements;
+    var doc = new window.jspdf.jsPDF({ unit: "pt", format: "letter" });
+    var margin = 54, width = doc.internal.pageSize.getWidth() - margin * 2;
+    var bottom = doc.internal.pageSize.getHeight() - margin;
+    var y = margin;
+
+    function line(text, size, style) {
+      doc.setFont("helvetica", style);
+      doc.setFontSize(size);
+      doc.splitTextToSize(text, width).forEach(function (l) {
+        if (y + size > bottom) { doc.addPage(); y = margin; }
+        doc.text(l, margin, y);
+        y += size * 1.4;
+      });
+    }
+
+    line("Report an Upcoming HoM Event", 20, "bold");
+    y += 10;
+
+    [
+      ["Event title", f.title.value],
+      ["Date", f.date.value],
+      ["Time", f.time.value],
+      ["Location", f.location.value],
+      ["Short description", f.description.value],
+      ["Organizers and contact information", f.organizers.value],
+      ["Additional information", f.additional.value || "(none)"]
+    ].forEach(function (pair) {
+      line(pair[0], 11, "bold");
+      line(pair[1], 11, "normal");
+      y += 8;
+    });
+
+    var slug = f.title.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+    doc.save("HoM-event-" + (slug || "report") + ".pdf");
+    statusEl.textContent = "Your PDF was created and should be downloading now.";
+  });
+</script>
+</body>
+</html>

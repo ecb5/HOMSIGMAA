@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Writing Contest Past Winners</title>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=Inter:wght@400;500;600&amp;display=swap">
+  <style>
+    /* Same base styles, colors and card look as HOMSIG-Webpage.html */
+    body { margin: 0; }
+    a { color: #0F5257; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav a { color: #1E2933; padding: 12px 14px; font-size: 15px; font-weight: 500; }
+    .card {
+      position: relative; overflow: hidden;
+      background: #FFFCF5; border: 1px solid #B3C0C7; border-radius: 12px;
+      padding: 26px 22px 22px;
+      box-shadow: 0 1px 0 rgba(30,41,51,.06), 0 12px 24px -16px rgba(30,41,51,.35);
+    }
+    .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--c, #0F5257); }
+    .grid .card:nth-child(3n+1) { --c: #0F5257; }
+    .grid .card:nth-child(3n+2) { --c: #8C4A10; }
+    .grid .card:nth-child(3n)   { --c: #2F3E78; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+    .banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 20px; padding: 12px 18px;
+      background: #FFFCF5; border: 1px solid #B3C0C7; border-left: 5px solid #0F5257; border-radius: 12px;
+      font-weight: 500;
+    }
+    .tl-date { font-weight: 600; font-size: 16px; margin: 0; color: var(--c, #0F5257); }
+    .talk h3 { font-family: Fraunces, serif; font-size: 20px; margin: 6px 0 2px; }
+    .talk p { margin: 8px 0 0; }
+    .talk .aff { margin-top: 0; color: #46515C; }
+    .talk .note { color: #8C4A10; font-weight: 500; }
+    .talk .muted { color: #46515C; }
+    .btn-sm {
+      display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px;
+      border-radius: 999px; background: #0F5257; color: #FFFCF5; font-weight: 600; font-size: 14px;
+    }
+    .btn-sm:hover { text-decoration: none; filter: brightness(1.15); }
+    .grant h2 { font-family: Fraunces, serif; font-weight: 600; font-size: 24px; margin: 0 0 10px; }
+    .grant p { margin: 10px 0 0; }
+    .grant .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn-alt { background: transparent; color: #0F5257; border: 2px solid #0F5257; }
+    .res h2 { font-family: Fraunces, serif; font-weight: 600; font-size: 24px; margin: 0 0 14px; }
+    .res ul { list-style: none; margin: 0; padding: 0; columns: 2 380px; column-gap: 32px; }
+    .res li { break-inside: avoid; padding: 8px 0; border-bottom: 1px solid #DCE3E6; }
+    .res .who { display: block; font-size: 14px; color: #46515C; }
+    .res a { font-weight: 500; }
+    .na-msg { margin-left: 8px; font-size: 14px; font-weight: 600; color: #8C4A10; }
+    h2 { font-family: Fraunces, serif; font-weight: 600; font-size: 30px; margin: 0 0 20px; }
+    /* Header styles copied from HOMSIG-Webpage.html */
+    /* Header logo block: Σ circle on the left, the two title lines
+       centered over the middle of the page. The Σ is sized to match
+       the height of the two lines (about 80px). */
+    .brand {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      column-gap: 16px;
+      color: #1E2933;
+    }
+    .plain, .plain:hover { color: inherit; text-decoration: none; }
+    .brand .sigma {
+      justify-self: end;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: #0F5257;
+      color: #FFFCF5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Fraunces, serif;
+      font-size: 60px;
+    }
+    .brand .sigma-right { justify-self: start; }
+    .brand .brand-text { text-align: center; }
+    @media (max-width: 1000px) {
+      .brand { grid-template-columns: 1fr; justify-items: center; row-gap: 8px; }
+      .brand .sigma { justify-self: center; }
+      .brand .sigma-right { display: none; }
+    }
+    /* Knowl: a link that expands in place to show its content */
+    .knowl summary { display: inline-block; cursor: pointer; color: #0F5257; font-family: Fraunces, serif; font-weight: 600; font-size: 30px; line-height: 1.2; list-style: none; }
+    .knowl summary::-webkit-details-marker { display: none; }
+    .knowl summary::before { content: "\25B8\00a0"; }
+    .knowl[open] summary::before { content: "\25BE\00a0"; }
+    .knowl summary:hover { text-decoration: underline; }
+    .knowl summary:focus-visible { outline: 2px solid #0F5257; outline-offset: 3px; border-radius: 3px; }
+    .knowl > .card { margin-top: 14px; }
+    .res .knowl summary { font-size: 24px; }
+    .res .knowl ul { margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div style="background: #D5DEE2; color: #1E2933; font-family: Inter, system-ui, sans-serif; line-height: 1.55; min-height: 100%;">
+
+    <header>
+      <div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px 12px;">
+
+        <!-- Logo and site name. A three-column grid puts the title
+             lines in the exact center of the page, with a Σ circle on
+             each side. The Σ circles are the same height as the text.
+             On narrow screens (see ".brand" rules in the style section)
+             the Σ moves above the text. Only the second subtitle line
+             is a link (to maa.org), shown in plain text style. -->
+        <div class="brand">
+          <span class="sigma">Σ</span>
+          <span class="brand-text">
+            <span style="display: block; font-family: Fraunces, serif; font-weight: 600; font-size: 40px; line-height: 1.1;">HOM-SIGMAA</span>
+            <span style="display: block; font-size: 24px; color: #46515C; font-weight: 600;">
+              The History of Mathematics Special Interest Group of the<br>
+              <a class="plain" href="https://maa.org">The Mathematical Association of America</a>
+            </span>
+          </span>
+          <span class="sigma sigma-right" aria-hidden="true">Σ</span>
+        </div>
+      </div>
+
+    </header>
+
+    <main style="max-width: 1160px; margin: 0 auto; padding: 40px 24px 56px;">
+      <h1 style="font-family: Fraunces, serif; font-weight: 600; font-size: 40px; line-height: 1.15; margin: 0 0 28px;">Student Writing Contest Past Winners</h1>
+
+      <div class="banner">
+        <span>The student paper contest was discontinued in the fall of 2025. If you would like to help restart it, contact any of the SIGMAA officers. The submission guidelines used previously are below, followed by the past winners.</span>
+        <a class="btn-sm" href="mailto:Ximena.Catepillan@millersville.edu,cjhuffman@pittstate.edu,charles.martiniii@austincc.edu,aedwards@msu.edu,budboman@gmail.com,ashellg@umich.edu?subject=HOM-SIGMAA">Contact the officers</a>
+      </div>
+
+      <details class="knowl">
+        <summary>Submission guidelines</summary>
+        <section class="card res">
+        <ul style="columns: 2 380px;">
+            <li>Any field of mathematics is welcome.</li>
+            <li>A paper may focus on one person or topic, or survey a topic or school of thought.</li>
+            <li>Aim for about 5,000 words (roughly 12 double-spaced pages in 12-point type), in an easy-to-read font.</li>
+            <li>Submit a single PDF that opens with a title page giving the paper’s title, the author, the school, and full contact information.</li>
+            <li>Include a complete list of citations.</li>
+            <li>Do not rely too heavily on web sources.</li>
+            <li>Entrants do not need to be enrolled in a history of mathematics course.</li>
+            <li>Papers must have a single author.</li>
+            <li>Eligible papers were written within the past year, while the author was an undergraduate.</li>
+        </ul>
+        </section>
+      </details>
+
+      <h2 style="margin-top: 48px;">Winning entries by year</h2>
+      <div class="grid">
+        <section class="card res">
+          <details class="knowl">
+          <summary>2025</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/slusser2025.pdf">Accessibility, Artistry, and Mathematics: A Visual Proof of Heron’s Result</a><span class="who">Jenna Slusser, California State University, Monterey Bay</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2024</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/Karamchedu-1st-2024.pdf">A Mind, a Machine, and a Game in Between (about Claude Shannon)</a><span class="who">Mithra Karamchedu, Harvey Mudd College</span></li>
+            <li><span class="who">Second place</span><a href="./assets/StudentPapers/Wang-2nd-2024.pdf">Theories on the Origins of the Sexagesimal System</a><span class="who">Y. Shane Wang, University of Toronto</span></li>
+            <li><span class="who">Honorable mention</span><a href="./assets/StudentPapers/Forson-HM-2024.pdf">Sangaku: The Mathematical Art of the Edo Period</a><span class="who">David Forson, University of Missouri-KC</span></li>
+            <li><span class="who">Honorable mention</span><a href="#" class="na">Deconstructing Descartes: An Analysis of the Mathematical Influences on Descartes’ Philosophy</a><span class="who">David Freeman, Lee University</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2023</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/Tinsley-2023.pdf">Nicole Oresme and the Revival of Medieval Mathematics</a><span class="who">Adin Tinsley, Stony Brook University</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2022</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2022-1st-Ledford.pdf">The Assumptive Attitudes of Western Scholars Regarding the Contributions of Mathematics from India: Assessing yukti-s from the Yuktibhāṣā of Jyeṣṭhadeva</a><span class="who">Rye Ledford, University of Missouri — Kansas City</span></li>
+            <li><span class="who">Second place</span><a href="./assets/StudentPapers/2022-2nd-Szafranski-GregorLeibniz-2.pdf">Estimations of Pi: The Kerala School of Astronomy and Mathematics, The Gregory-Leibniz Series, and the Eurocentrism of Math History</a><span class="who">Sarah Sanfranski, University of Redlands</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2021</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><span style="font-weight: 500;">The Suan shu shu and the Nine Chapters on the Mathematical Art: A Comparison</span><span class="who">Megan Ferguson, University of the Redlands</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2020</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2020-Powers-ArchimedesCalc.pdf">Did Archimedes Do Calculus?</a><span class="who">Jeff Powers, Grand Rapids Community College</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2019</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2019-Nethington-PhilPerfect.pdf">Achieving Philosophical Perfection: Omar Khayyam’s Successful Replacement of Euclid’s Parallel Postulate</a><span class="who">Amanda Nethington, University of Missouri – Kansas City</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2018</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2018-1st-Lane-Snell.pdf">Race to Refraction: The Repeated Discovery of Snell’s Law</a><span class="who">Callie Lane, University of Missouri – Kansas City</span></li>
+            <li><span class="who">Second place</span><a href="./assets/StudentPapers/2018-2nd-Peters-Complex.pdf">The Reality of the Complex: The Discovery and Development of Imaginary Numbers</a><span class="who">Christen Peters, Lee University</span></li>
+            <li><span class="who">Second place</span><a href="./assets/StudentPapers/2018-2nd-Talmadge-Viete.pdf">François Viète Uses Geometry to Solve Three Problems</a><span class="who">Rachel Talmadge, University of Missouri – Kansas City</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2017</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2017-Akin-InfinityBeyond.pdf">To Infinity and Beyond: A Historical Journey on Contemplating the Infinite</a><span class="who">Amanda Akin, Lee University</span></li>
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2017-Gaebler-LargeCardinals.pdf">Traditionalism: 1894 to 1925</a><span class="who">Johann Gaebler, Harvard University</span></li>
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2017-Otten-Huygens.pdf">Huygens and The Value of all Chances in Games of Fortune</a><span class="who">Nathan Otten, University of Missouri – Kansas City</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2016</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2016-1st-Carlson-Wonderland.pdf">A Latent Element of Alice’s Agency in Wonderland: Conservative Victorian Mathematics</a><span class="who">Brittany Anne Carlson, Salt Lake Community College</span></li>
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2016-1st-Cole-CircleMethod.pdf">The Evolution of the Circle Method in Additive Prime Number Theory</a><span class="who">William Cole, Lee University</span></li>
+            <li><span class="who">Second place</span><a href="./assets/StudentPapers/2016-2nd-Allen-Fichte.pdf">Can Fichte’s Philosophy Handle Category Theory and Topology?</a><span class="who">Brandon Allen, Winona State University</span></li>
+            <li><span class="who">Second place</span><a href="./assets/StudentPapers/2016-2nd-Kelton-GemainKov.pdf">Overcoming Obstacles: The Lives of Sophie Germain and Sonya Kovalevskaya</a><span class="who">Anne Alicia Kelton, Lee University</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2015</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2015-1st-Patterson-Bolzano.pdf">Bernard Bolzano, a Genius Unnoticed in His Time</a><span class="who">Samuel Patterson, University of Missouri – Kansas City</span></li>
+            <li><span class="who">First place</span><a href="#" class="na">Examining Disproved Mathematical Ideas through the Lens of Philosophy</a><span class="who">Briana Yankie, Lee University</span></li>
+            <li><span class="who">Second place</span><a href="./assets/StudentPapers/2015-2nd-Buckner-Area.pdf">Abstraction and Rigor: The Development of the Concept of Area</a><span class="who">Benjamin Brett Buckner, Lee University</span></li>
+            <li><span class="who">Second place</span><a href="./assets/StudentPapers/2015-2nd-Lovelace-PopGenetics.pdf">The Major Mathematical Contributors to Population Genetics and their Significance</a><span class="who">Amelia Lovelace, Hood College</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2014</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2014-1st-Miller-Nightingale.pdf">Casting Light on the Statistical Life of Florence Nightingale</a><span class="who">Jenna Miller, University of Missouri – Kansas City</span></li>
+            <li><span class="who">Second place</span><a href="./assets/StudentPapers/2014-2nd-Ayers-Cramer.pdf">Gabriel Cramer: Over 260 Years of Crushing the Unknowns</a><span class="who">Paul Ayers, University of Missouri – Kansas City</span></li>
+            <li><span class="who">Second place</span><a href="./assets/StudentPapers/2014-2nd-Ruff-Probability1750.pdf">Probability to 1750</a><span class="who">Mary Ruff, Colorado State University – Pueblo</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2013</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2013-Shives-Paradigms.pdf">Paradigms and Mathematics: A Creative Perspective</a><span class="who">Matthew Shives, Hood College</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2012</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2012-Hamer-Indivisibles.pdf">Indivisibles and the Cycloid in the Early 17th Century</a><span class="who">Jesse Hamer, University of Missouri – Kansas City</span></li>
+            <li><span class="who">Second place</span><a href="./assets/StudentPapers/2012-Wininger-Tomography.pdf">On the Foundations of X-Ray Computed Tomography in Medicine: A Fundamental Review of the ‘Radon transform’ and a Tribute to Johann Radon</a><span class="who">Kevin L. Wininger, Otterbein University</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2011</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2011-1st-Stahl-Kepler.pdf">Kepler’s Development of Mathematical Astronomy</a><span class="who">Paul Stahl, University of Missouri – Kansas City</span></li>
+            <li><span class="who">Second place</span><a href="./assets/StudentPapers/2011-2nd-Costrell-Quadirvium.pdf">Mathematics and Mathematical Thought in the Quadrivium of Isidore of Seville</a><span class="who">Sarah Costrell, Brandeis University</span></li>
+            <li><span class="who">Second place</span><a href="./assets/StudentPapers/2011-2nd-Hill-Harriot.pdf">Thomas Harriot’s Artis Analyticae Praxis and the Roots of Modern Algebra</a><span class="who">Rick Hill, University of Missouri – Kansas City</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2010</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2010-Nielsen-Dustboard.pdf">The Heart is a Dust Board: Abu’l Wafa Al-Buzjani, Dissection, Construction, and the Dialog Between Art and Mathematics in Medieval Islamic Culture</a><span class="who">Jennifer Nielsen, University of Missouri – Kansas City</span></li>
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2010-Rampell-SimilarityBabyl.pdf">The Use of Similarity in Old Babylonian Mathematics</a><span class="who">Palmer Rampell, Phillips Academy and Harvard University</span></li>
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2010-Streck-FermatProblem.pdf">The Fermat Problem</a><span class="who">Stefanie Streck, Pacific Lutheran University</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2009</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2009-1st-McLaughin-HamiltonOptics.pdf">The Mathematical Optics of Sir William Hamilton: Conical Refraction and Quaternions</a><span class="who">Nathan McLaughlin, University of Montana</span></li>
+            <li><span class="who">Second place</span><a href="./assets/StudentPapers/2009-2nd-Chalberg-Regression.pdf">Regression Analysis: A Powerful Tool and Riveting Drama</a><span class="who">Tim Chalberg, Pacific Lutheran University</span></li>
+            <li><span class="who">Honorable mention</span><a href="./assets/StudentPapers/2009-HM-Buchmann-Quaternions.pdf">A Brief History of Quaternions and the Theory of Holomorphic Functions of Quaternionic Variables</a><span class="who">Amy Buchmann, Chapman University</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2008</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2008-1st-Maloney-Constructivism.pdf">Constructivism: A Realistic Approach to Math?</a><span class="who">Mame Maloney, University of Chicago</span></li>
+            <li><span class="who">Second place</span><a href="./assets/StudentPapers/2008-2nd-Burchett-InsideBox.pdf">Thinking Inside the Box: Geometric Interpretation of Quadratic Problems in BM 13901</a><span class="who">Woody Burchett, Georgetown College</span></li>
+            <li><span class="who">Second place</span><a href="#" class="na">Jean Le Rond D’Alembert: Biography of a Mathematician, Philosophe, and a Man of Letters</a><span class="who">Cole McGee, Colorado State University – Pueblo</span></li>
+            <li><span class="who">Honorable mention</span><a href="./assets/StudentPapers/2008-HM-Maloney-Pathological.pdf">Pathological Functions in the 18th and 19th Centuries</a><span class="who">Mame Maloney, University of Chicago</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2007</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2007-Plante-Astronomica.pdf">The Libra Astronomica and its Mathematics</a><span class="who">Rory Plante</span></li>
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2007-Smith-LucasThm.pdf">Lucas’s theorem: A Great Theorem</a><span class="who">Douglas Smith, Miami University, Ohio</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2006</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2006-Wiegert-Isoperimetric.pdf">The Sagacity of Circles: A History of the Isoperimetric Problem</a><span class="who">Jennifer Wiegert</span></li>
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2006-Reynolds-Agnesi.pdf">Maria Gaetana Agnesi: Female Mathematician and Brilliant Expositor of the 18th Century</a><span class="who">Samantha Reynolds, University of Missouri – Kansas City</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2005</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2005-Walkup-Eratosthenes.pdf">Eratosthenes and the Mystery of the Stades</a><span class="who">Newlyn Walkup, University of Missouri – Kansas City</span></li>
+            <li><span class="who">Second place</span><a href="./assets/StudentPapers/2005-Collingwood-Rigor.pdf">Rigor in Analysis: From Newton to Cauchy</a><span class="who">James Collingwood, Drake University</span></li>
+          </ul>
+        </details>
+        </section>
+        <section class="card res">
+          <details class="knowl">
+          <summary>2004</summary>
+          <ul style="columns: 1;">
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2004-Mark-Walters-FourColors.pdf">It Appears That Four Colors Suffice: A Historical Overview of the Four-Color Theorem</a><span class="who">Mark Walters</span></li>
+            <li><span class="who">First place</span><a href="./assets/StudentPapers/2004-Heath-Yates-Emanji.pdf">An Emanji Temple Tablet</a><span class="who">Heath Yates, University of Missouri – Kansas City</span></li>
+          </ul>
+        </details>
+        </section>
+      </div>
+    </main>
+
+    <footer style="max-width: 1160px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #46515C;">
+      <span><a href="./HOMSIG-Webpage.html"><strong>Back to main page</strong></a></span>
+      <span>© 2026 HOM-SIGMAA</span>
+    </footer>
+  </div>
+<script>
+  // Links marked class="na" show a message instead of opening a file.
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest("a.na");
+    if (!link) return;
+    e.preventDefault();
+    var msg = link.nextElementSibling;
+    if (!msg || !msg.classList.contains("na-msg")) {
+      msg = document.createElement("span");
+      msg.className = "na-msg";
+      msg.setAttribute("role", "status");
+      msg.textContent = "Not Currently Available";
+      link.insertAdjacentElement("afterend", msg);
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HOM-SIGMAA Grants</title>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=Inter:wght@400;500;600&amp;display=swap">
+  <style>
+    /* Same base styles, colors and card look as HOMSIG-Webpage.html */
+    body { margin: 0; }
+    a { color: #0F5257; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav a { color: #1E2933; padding: 12px 14px; font-size: 15px; font-weight: 500; }
+    .card {
+      position: relative; overflow: hidden;
+      background: #FFFCF5; border: 1px solid #B3C0C7; border-radius: 12px;
+      padding: 26px 22px 22px;
+      box-shadow: 0 1px 0 rgba(30,41,51,.06), 0 12px 24px -16px rgba(30,41,51,.35);
+    }
+    .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--c, #0F5257); }
+    .grid .card:nth-child(3n+1) { --c: #0F5257; }
+    .grid .card:nth-child(3n+2) { --c: #8C4A10; }
+    .grid .card:nth-child(3n)   { --c: #2F3E78; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+    .banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 20px; padding: 12px 18px;
+      background: #FFFCF5; border: 1px solid #B3C0C7; border-left: 5px solid #0F5257; border-radius: 12px;
+      font-weight: 500;
+    }
+    .tl-date { font-weight: 600; font-size: 16px; margin: 0; color: var(--c, #0F5257); }
+    .talk h3 { font-family: Fraunces, serif; font-size: 20px; margin: 6px 0 2px; }
+    .talk p { margin: 8px 0 0; }
+    .talk .aff { margin-top: 0; color: #46515C; }
+    .talk .note { color: #8C4A10; font-weight: 500; }
+    .talk .muted { color: #46515C; }
+    .btn-sm {
+      display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px;
+      border-radius: 999px; background: #0F5257; color: #FFFCF5; font-weight: 600; font-size: 14px;
+    }
+    .btn-sm:hover { text-decoration: none; filter: brightness(1.15); }
+    .grant h2 { font-family: Fraunces, serif; font-weight: 600; font-size: 24px; margin: 0 0 10px; }
+    .grant p { margin: 10px 0 0; }
+    .grant .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn-alt { background: transparent; color: #0F5257; border: 2px solid #0F5257; }
+    h2 { font-family: Fraunces, serif; font-weight: 600; font-size: 30px; margin: 0 0 20px; }
+    /* Header styles copied from HOMSIG-Webpage.html */
+    /* Header logo block: Σ circle on the left, the two title lines
+       centered over the middle of the page. The Σ is sized to match
+       the height of the two lines (about 80px). */
+    .brand {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      column-gap: 16px;
+      color: #1E2933;
+    }
+    .plain, .plain:hover { color: inherit; text-decoration: none; }
+    .brand .sigma {
+      justify-self: end;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: #0F5257;
+      color: #FFFCF5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Fraunces, serif;
+      font-size: 60px;
+    }
+    .brand .sigma-right { justify-self: start; }
+    .brand .brand-text { text-align: center; }
+    @media (max-width: 1000px) {
+      .brand { grid-template-columns: 1fr; justify-items: center; row-gap: 8px; }
+      .brand .sigma { justify-self: center; }
+      .brand .sigma-right { display: none; }
+    }
+    .grant-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 10px; }
+    .grant-head h2 { margin: 0; }
+    /* Knowl: a link that expands in place to show its content */
+    .knowl { margin-top: 18px; }
+    .knowl summary { display: inline-block; cursor: pointer; color: #0F5257; font-weight: 600; list-style: none; }
+    .knowl summary::-webkit-details-marker { display: none; }
+    .knowl summary::before { content: "\25B8\00a0"; }
+    .knowl[open] summary::before { content: "\25BE\00a0"; }
+    .knowl summary:hover { text-decoration: underline; }
+    .knowl summary:focus-visible { outline: 2px solid #0F5257; outline-offset: 3px; border-radius: 3px; }
+    .knowl-content { margin-top: 10px; padding: 12px 16px; border-left: 4px solid var(--c, #0F5257); background: #F3EEDF; border-radius: 0 8px 8px 0; }
+    .knowl-content h3 { font-family: Fraunces, serif; font-size: 18px; margin: 0 0 8px; }
+    .knowl-content h4 { font-family: Fraunces, serif; font-size: 16px; margin: 14px 0 4px; }
+    .knowl-content p { margin: 8px 0 0; }
+    .knowl-content ol { margin: 4px 0 0; padding-left: 22px; }
+    .knowl-content li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <div style="background: #D5DEE2; color: #1E2933; font-family: Inter, system-ui, sans-serif; line-height: 1.55; min-height: 100%;">
+
+    <header>
+      <div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px 12px;">
+
+        <!-- Logo and site name. A three-column grid puts the title
+             lines in the exact center of the page, with a Σ circle on
+             each side. The Σ circles are the same height as the text.
+             On narrow screens (see ".brand" rules in the style section)
+             the Σ moves above the text. Only the second subtitle line
+             is a link (to maa.org), shown in plain text style. -->
+        <div class="brand">
+          <span class="sigma">Σ</span>
+          <span class="brand-text">
+            <span style="display: block; font-family: Fraunces, serif; font-weight: 600; font-size: 40px; line-height: 1.1;">HOM-SIGMAA</span>
+            <span style="display: block; font-size: 24px; color: #46515C; font-weight: 600;">
+              The History of Mathematics Special Interest Group of the<br>
+              <a class="plain" href="https://maa.org">The Mathematical Association of America</a>
+            </span>
+          </span>
+          <span class="sigma sigma-right" aria-hidden="true">Σ</span>
+        </div>
+      </div>
+
+    </header>
+
+    <main style="max-width: 1160px; margin: 0 auto; padding: 40px 24px 56px;">
+      <h1 style="font-family: Fraunces, serif; font-weight: 600; font-size: 40px; line-height: 1.15; margin: 0 0 28px;">HOM-SIGMAA Grants</h1>
+
+      <div class="grid">
+        <article class="card grant">
+          <div class="grant-head"><h2>Student travel grants</h2><a class="btn-sm btn-alt" href="./hom-travel-grant-form.html">Application form</a></div>
+          <p>HOM-SIGMAA offers travel grants to graduate and undergraduate students who present a paper or poster on the history of mathematics at a meeting.</p>
+          <p>Grants reimburse travel expenses, up to $250 for a local, regional or sectional meeting and up to $350 for a national or international one. Students are encouraged to attend MAA meetings, but any meeting qualifies.</p>
+          <p>Send your application before the meeting. Afterward, send receipts for registration, travel and lodging, along with proof that you gave the talk.</p>
+          <p style="color: #46515C;">Details also appear in the newsletter and in the HOM-SIGMAA Community on <a href="https://connect.maa.org/communities/community-home?CommunityKey=09755475-2983-4bce-9f02-97b88970bf49">MAA Connect</a>.</p>
+          <details class="knowl">
+            <summary>Guidelines and instructions</summary>
+            <div class="knowl-content">
+              <h3>HOM SIGMAA Student Travel Grants: Guidelines and Procedures</h3>
+              <p><strong>Purpose:</strong> The HOM SIGMAA wants to support students of the history of mathematics. We will offer travel grants (in the form of travel expense reimbursements) for students traveling to conferences to give a paper or poster on the history of mathematics. Grants are up to $250 for a local/regional/sectional meeting, and $350 for a national/international meeting. We encourage students to attend MAA meetings, but grants are not limited to MAA meetings. Submit application materials prior to the meeting; submit registration/travel/lodging receipts and verification of talk after the meeting.</p>
+              <h4>Guidelines</h4>
+              <ol>
+                <li>Travel must be completed while a student or the summer immediately following graduation.</li>
+                <li>Approval of the grant is at the sole discretion of the HOM SIGMAA executive board.</li>
+                <li>Applications can be made at any time, but may take several weeks to be approved and are paid out by the MAA after travel is completed. So plan ahead.</li>
+                <li>Total annual grants dispersed will not exceed $1500 per year and are subject to HOM SIGMAA funding needs and will be considered on a rolling basis.</li>
+                <li>Preference will always be given to first-time grantees.</li>
+              </ol>
+              <h4>How to apply (prior to meeting)</h4>
+              <ol>
+                <li>Please send the application form (available on the HOM SIGMAA website) in Word or PDF to the Chair or Secretary of the HOM SIGMAA via email.</li>
+                <li>Have your research advisor email the Chair or Secretary of the HOM SIGMAA a letter verifying your status and stating the nature of your research.</li>
+              </ol>
+              <h4>Reimbursement (post meeting)</h4>
+              <p>Email scans of the following to the HOM SIGMAA:</p>
+              <ol>
+                <li>travel receipts totaling the grant amount or more</li>
+                <li>program page verifying your participation.</li>
+              </ol>
+            </div>
+          </details>
+        </article>
+
+        <article class="card grant">
+          <div class="grant-head"><h2>Small grants for the history of mathematics classroom</h2><a class="btn-sm btn-alt" href="./hom-classroom-grant-form.html">Application form</a></div>
+          <p>HOM-SIGMAA members who need help buying items for teaching the history of mathematics can apply for a small grant.</p>
+          <p style="color: #46515C;">How to apply is also described in the newsletter.</p>
+          <details class="knowl">
+            <summary>Guidelines and procedures</summary>
+            <div class="knowl-content">
+              <h3>HOM SIGMAA Small Grants: Guidelines and Procedures</h3>
+              <p><strong>Purpose:</strong> The HOM SIGMAA wants to aid its members in their quest to bring the joys of the history or mathematics to their students. These small monetary grants will allow HOM SIGMAA members to purchase items that will aid in learning the history of mathematics. For example, a classroom set of abacus or materials to make an historical model.</p>
+              <h4>Guidelines</h4>
+              <ol>
+                <li>Recipients must be a current member of the HOM SIGMAA</li>
+                <li>The idea is to purchase items, materials to make a historical model, or materials that can be used year after year. (Not supplies that will be used up quickly.)</li>
+                <li>These materials may be used by an individual’s colleagues, but belong to the HOM SIGMAA member and not their department.</li>
+                <li>Items or materials must clearly be for the instruction of a historical topic.</li>
+                <li>Grants will be for amounts up to $100 and considered on a rolling basis (so apply early in the year.)</li>
+                <li>Approval of the grant is at the sole discretion of the HOM SIGMAA executive board.</li>
+                <li>Applications can be made at any time, but may take several weeks to be approved and paid out by the MAA. So plan ahead.</li>
+                <li>Receipts for purchased items is preferable. But if purchase depends on funding, receipts may be required after purchase.</li>
+                <li>Total annual grants dispersed will not exceed $1000 per year and are subject to HOM SIGMAA funding needs.</li>
+                <li>Preference will always be given to first-time grantees. And the HOM SIGMAA has the right to deny any request if they feel a single member is requesting too often.</li>
+              </ol>
+              <h4>How to apply</h4>
+              <p>Please send the application form (available on the HOM SIGMAA website) in Word or PDF to the Chair of the HOM SIGMAA via email.</p>
+            </div>
+          </details>
+        </article>
+      </div>
+    </main>
+
+    <footer style="max-width: 1160px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #46515C;">
+      <span><a href="./HOMSIG-Webpage.html"><strong>Back to main page</strong></a></span>
+      <span>© 2026 HOM-SIGMAA</span>
+    </footer>
+  </div>
+</body>
+</html>

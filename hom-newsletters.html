@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HOM-SIGMAA News</title>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=Inter:wght@400;500;600&amp;display=swap">
+  <style>
+    /* Same base styles, colors and card look as HOMSIG-Webpage.html */
+    body { margin: 0; }
+    a { color: #0F5257; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav a { color: #1E2933; padding: 12px 14px; font-size: 15px; font-weight: 500; }
+    .card {
+      position: relative; overflow: hidden;
+      background: #FFFCF5; border: 1px solid #B3C0C7; border-radius: 12px;
+      padding: 26px 22px 22px;
+      box-shadow: 0 1px 0 rgba(30,41,51,.06), 0 12px 24px -16px rgba(30,41,51,.35);
+    }
+    .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--c, #0F5257); }
+    .grid .card:nth-child(3n+1) { --c: #0F5257; }
+    .grid .card:nth-child(3n+2) { --c: #8C4A10; }
+    .grid .card:nth-child(3n)   { --c: #2F3E78; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+    .banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 20px; padding: 12px 18px;
+      background: #FFFCF5; border: 1px solid #B3C0C7; border-left: 5px solid #0F5257; border-radius: 12px;
+      font-weight: 500;
+    }
+    .tl-date { font-weight: 600; font-size: 16px; margin: 0; color: var(--c, #0F5257); }
+    .talk h3 { font-family: Fraunces, serif; font-size: 20px; margin: 6px 0 2px; }
+    .talk p { margin: 8px 0 0; }
+    .talk .aff { margin-top: 0; color: #46515C; }
+    .talk .note { color: #8C4A10; font-weight: 500; }
+    .talk .muted { color: #46515C; }
+    .btn-sm {
+      display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px;
+      border-radius: 999px; background: #0F5257; color: #FFFCF5; font-weight: 600; font-size: 14px;
+    }
+    .btn-sm:hover { text-decoration: none; filter: brightness(1.15); }
+    .grant h2 { font-family: Fraunces, serif; font-weight: 600; font-size: 24px; margin: 0 0 10px; }
+    .grant p { margin: 10px 0 0; }
+    .grant .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn-alt { background: transparent; color: #0F5257; border: 2px solid #0F5257; }
+    .res h2 { font-family: Fraunces, serif; font-weight: 600; font-size: 24px; margin: 0 0 14px; }
+    .res ul { list-style: none; margin: 0; padding: 0; columns: 2 380px; column-gap: 32px; }
+    .res li { break-inside: avoid; padding: 8px 0; border-bottom: 1px solid #DCE3E6; }
+    .res .who { display: block; font-size: 14px; color: #46515C; }
+    .res a { font-weight: 500; }
+    h2 { font-family: Fraunces, serif; font-weight: 600; font-size: 30px; margin: 0 0 20px; }
+  </style>
+</head>
+<body>
+  <div style="background: #D5DEE2; color: #1E2933; font-family: Inter, system-ui, sans-serif; line-height: 1.55; min-height: 100%;">
+
+    <header style="border-bottom: 1px solid #B3C0C7;">
+      <div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+        <a href="https://homsigmaa.net/" style="display: flex; align-items: center; gap: 12px; color: #1E2933;">
+          <span style="width: 40px; height: 40px; border-radius: 50%; background: #0F5257; color: #FFFCF5; display: flex; align-items: center; justify-content: center; font-family: Fraunces, serif; font-size: 22px;">Σ</span>
+          <span>
+            <span style="display: block; font-family: Fraunces, serif; font-weight: 600; font-size: 40px; line-height: 1.1;">HOM-SIGMAA</span>
+            <span style="display: block; font-size: 24px; color: #46515C;">The History of Mathematics Special Interest Group of the MAA</span>
+          </span>
+        </a>
+        <nav class="nav" style="display: flex; flex-wrap: wrap; align-items: center;">
+          <a href="./HOMSIGMAA_Officers.html">About</a>
+          <a href="./hom-speaker-series.html">Programs</a>
+          <a href="./hom-resources.html">Resources</a>
+          <a href="./hom-newsletters.html">News and community</a>
+        </nav>
+      </div>
+    </header>
+
+    <main style="max-width: 1160px; margin: 0 auto; padding: 40px 24px 56px;">
+      <h1 style="font-family: Fraunces, serif; font-weight: 600; font-size: 40px; line-height: 1.15; margin: 0 0 28px;">HOM-SIGMAA News</h1>
+
+      <div class="banner">
+        <span>Join the discussion board in the HOM-SIGMAA Community on MAA Connect (MAA login required).</span>
+        <a class="btn-sm" href="https://connect.maa.org/communities/community-home?CommunityKey=09755475-2983-4bce-9f02-97b88970bf49">Open MAA Connect</a>
+      </div>
+
+      <section class="card res">
+        <h2>Current and recent HOM-SIGMAA newsletters</h2>
+        <ul style="columns: 3 200px;">
+            <li><a href="./assets/Newsletters/2026b-HOM-SIGMAA-News.pdf">September 2026</a></li>
+            <li><a href="./assets/Newsletters/2026a-HOM-SIGMAA-News.pdf">January 2026</a></li>
+            <li><a href="./assets/Newsletters/2025b-HOM-SIGMAA-News.pdf">September 2025</a></li>
+            <li><a href="./assets/Newsletters/2025a-HOM-SIGMAA-News.pdf">February 2025</a></li>
+            <li><a href="./assets/Newsletters/2024b-HOM-SIGMAA-News.pdf">September 2024</a></li>
+            <li><a href="./assets/Newsletters/2024a-HOM-SIGMAA-News.pdf">January 2024</a></li>
+            <li><a href="./assets/Newsletters/2023b-HOM-SIGMAA-News.pdf">September 2023</a></li>
+            <li><a href="./assets/Newsletters/2023a-HOM-SIGMAA-News.pdf">February 2023</a></li>
+            <li><a href="./assets/Newsletters/2022b-HOM-SIGMAA-News.pdf">September 2022</a></li>
+            <li><a href="./assets/Newsletters/2022a-HOM-SIGMAA-News.pdf">January 2022</a></li>
+            <li><a href="./assets/Newsletters/2021b-HOM-SIGMAA-News.pdf">September 2021</a></li>
+            <li><a href="./assets/Newsletters/2021a-HOM-SIGMAA-News.pdf">January 2021</a></li>
+            <li><a href="./assets/Newsletters/2020b-HOM-SIGMAA-News.pdf">September 2020</a></li>
+            <li><a href="./assets/Newsletters/2020-Feb-HOMSIGMAA-News.pdf">February 2020</a></li>
+            <li><a href="./assets/Newsletters/2019b-HOM-SIGMAA-News-1-1.pdf">September 2019</a></li>
+            <li><a href="./assets/Newsletters/2018-HOM-SIGMAA-News-1.pdf">February 2018</a></li>
+            <li><a href="./assets/Newsletters/2018b-HOM-SIGMAA-News.pdf">September 2018</a></li>
+            <li><a href="./assets/Newsletters/2013-HOM-SIGMAA-News.pdf">February 2013</a></li>
+            <li><a href="./assets/Newsletters/2011-HOM-SIGMAA-News.pdf">December 2011</a></li>
+            <li><a href="./assets/Newsletters/2010-HOM-SIGMAA-News.pdf">August 2010</a></li>
+            <li><a href="./assets/Newsletters/2009-HOM-SIGMAA-Newsle-1.pdf">August 2009</a></li>
+            <li><a href="./assets/Newsletters/newsletter08.pdf">July 2008</a></li>
+            <li><a href="./assets/Newsletters/newsletter07.pdf">June 2007</a></li>
+            <li><a href="./assets/Newsletters/HOMSIG_Newsletter_6-06.pdf">June 2006</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer style="max-width: 1160px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #46515C;">
+      <span><a href="./HOMSIGMAA_Officers.html">Governance</a> · <a href="https://homsigmaa.net/wp-content/uploads/2022/01/08_HOM_Charter_rev-1.pdf">Charter</a> · <a href="./HOMSIGMAA_Officers.html">Contact the officers</a> · <a href="./hom-student-paper-contest.html">Student paper contest archive</a></span>
+      <span>© 2026 HOM-SIGMAA</span>
+    </footer>
+  </div>
+</body>
+</html>

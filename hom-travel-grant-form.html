@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Travel Grant Application</title>
+<style>
+  :root {
+    --bg: #f3f5f2;
+    --surface: #ffffff;
+    --ink: #1d2a24;
+    --muted: #5a6a62;
+    --line: #c5cfc8;
+    --accent: #1f5c4a;
+    --accent-ink: #ffffff;
+    --focus: #b36a00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141a17;
+      --surface: #1c2420;
+      --ink: #e6ece8;
+      --muted: #9aaba2;
+      --line: #35443c;
+      --accent: #6fcfae;
+      --accent-ink: #0f2019;
+      --focus: #ffb84d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  form {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px;
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  .send {
+    display: block;
+    width: 100%;
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .send:hover { filter: brightness(1.08); }
+  .pdf {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    font: inherit;
+    font-weight: 600;
+    color: #5c1a14;
+    background: #f8d7d4;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .pdf:hover { filter: brightness(0.95); }
+  .note { margin: 0 0 12px; font-size: 0.95rem; color: var(--muted); }
+  label { display: block; margin-bottom: 18px; font-weight: 600; }
+  label small { font-weight: 400; color: var(--muted); }
+  input, textarea, select {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    font: inherit;
+    font-weight: 400;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  textarea { resize: vertical; }
+  input:focus-visible, textarea:focus-visible, select:focus-visible, .send:focus-visible, .pdf:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+  #status { margin: 0 0 20px; color: var(--muted); min-height: 1.5em; }
+</style>
+</head>
+<body>
+
+<form id="eventForm" novalidate>
+  <h1>Student Travel Grant Application</h1>
+
+  <p class="note">Applications can be sent at any time, before the meeting. Afterward you will need to send receipts and proof that you presented.</p>
+
+  <label>Applicant’s name
+    <input type="text" name="applicant" maxlength="300" required>
+  </label>
+
+  <label>Email address
+    <input type="email" name="email" maxlength="300" required>
+  </label>
+
+  <label>Phone number
+    <input type="tel" name="phone" maxlength="300">
+  </label>
+
+  <label>College or university
+    <input type="text" name="institution" maxlength="300">
+  </label>
+
+  <label>Level of study
+    <select name="level"><option></option><option>Undergraduate</option><option>Graduate</option></select>
+  </label>
+
+  <label>Research advisor’s name and email
+    <small>Your advisor should also email the HOM-SIGMAA Chair or Secretary a letter verifying your status and describing your research.</small>
+    <input type="text" name="advisor" maxlength="300">
+  </label>
+
+  <label>Name of the meeting
+    <input type="text" name="meeting" maxlength="300">
+  </label>
+
+  <label>Meeting location
+    <input type="text" name="location" maxlength="300">
+  </label>
+
+  <label>Meeting dates
+    <input type="text" name="dates" maxlength="300">
+  </label>
+
+  <label>Type of meeting
+    <select name="meetingType"><option></option><option>Local, regional, or sectional (up to $250)</option><option>National or international (up to $350)</option></select>
+  </label>
+
+  <label>Title of your paper or poster
+    <input type="text" name="talkTitle" maxlength="300">
+  </label>
+
+  <label>Presentation type
+    <select name="presentation"><option></option><option>Paper</option><option>Poster</option></select>
+  </label>
+
+  <label>Estimated travel expenses
+    <small>Registration, travel, and lodging, if you have estimates.</small>
+    <textarea name="expenses" rows="4" maxlength="3000"></textarea>
+  </label>
+
+  <label>Have you received a HOM-SIGMAA travel grant before?
+    <small>First-time grantees are given preference.</small>
+    <select name="previous"><option></option><option>No</option><option>Yes</option></select>
+  </label>
+
+  <label>Additional information
+    <textarea name="additional" rows="4" maxlength="3000"></textarea>
+  </label>
+
+  <button type="submit" class="send">Send</button>
+  <p class="note">If the “Send” button (above) doesn’t work for you click the “Render as PDF” button below, and email the resulting pdf file.</p>
+  <button type="button" class="pdf" id="pdfBtn">Render as PDF</button>
+  <p id="status" role="status"></p>
+</form>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  var RECIPIENT = "GrantsManager@email.com";
+  var form = document.getElementById("eventForm");
+  var statusEl = document.getElementById("status");
+  var FIELDS = [["Applicant’s name", "applicant"], ["Email address", "email"], ["Phone number", "phone"], ["College or university", "institution"], ["Level of study", "level"], ["Research advisor’s name and email", "advisor"], ["Name of the meeting", "meeting"], ["Meeting location", "location"], ["Meeting dates", "dates"], ["Type of meeting", "meetingType"], ["Title of your paper or poster", "talkTitle"], ["Presentation type", "presentation"], ["Estimated travel expenses", "expenses"], ["Have you received a HOM-SIGMAA travel grant before?", "previous"], ["Additional information", "additional"]];
+
+  function values() {
+    return FIELDS.map(function (p) {
+      return [p[0], form.elements[p[1]].value.trim() || "(none)"];
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      statusEl.textContent = "Fill in the required fields, then send again.";
+      return;
+    }
+    var body = values().map(function (p) { return p[0] + ":\r\n" + p[1]; }).join("\r\n\r\n");
+    var subject = "HoM Student Travel Grant Application: " + form.elements.applicant.value.trim();
+    window.location.href = "mailto:" + RECIPIENT +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+    statusEl.textContent = "Your email app should open with the details filled in. Press Send there to finish.";
+  });
+
+  document.getElementById("pdfBtn").addEventListener("click", function () {
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      statusEl.textContent = "Fill in the required fields, then render the PDF.";
+      return;
+    }
+    if (!window.jspdf) {
+      statusEl.textContent = "The PDF tool could not load. Check your connection and try again.";
+      return;
+    }
+    var doc = new window.jspdf.jsPDF({ unit: "pt", format: "letter" });
+    var margin = 54, width = doc.internal.pageSize.getWidth() - margin * 2;
+    var bottom = doc.internal.pageSize.getHeight() - margin;
+    var y = margin;
+
+    function line(text, size, style) {
+      doc.setFont("helvetica", style);
+      doc.setFontSize(size);
+      doc.splitTextToSize(text, width).forEach(function (l) {
+        if (y + size > bottom) { doc.addPage(); y = margin; }
+        doc.text(l, margin, y);
+        y += size * 1.4;
+      });
+    }
+
+    line("Student Travel Grant Application", 20, "bold");
+    y += 10;
+    values().forEach(function (p) {
+      line(p[0], 11, "bold");
+      line(p[1], 11, "normal");
+      y += 8;
+    });
+
+    var slug = form.elements.applicant.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+    doc.save("HoM-travel-grant-" + (slug || "application") + ".pdf");
+    statusEl.textContent = "Your PDF was created and should be downloading now.";
+  });
+</script>
+</body>
+</html>
