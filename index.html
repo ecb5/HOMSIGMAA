@@ -1,0 +1,947 @@
+<!doctype html>
+<!--
+=====================================================================
+  HOM-SIGMAA HOMEPAGE: DOCUMENTED VERSION
+=====================================================================
+
+  HOW TO READ THIS FILE
+  ---------------------
+  Anything written between "<!--" and "-->" (like this note) is a
+  COMMENT. Browsers ignore comments completely, so they never appear
+  on the page. They are notes for people reading the code.
+
+  Inside the <style> section, comments look different: they begin
+  with "/*" and end with "*/". Same idea, different punctuation,
+  because CSS has its own comment style.
+
+  I have not changed any of the page's actual code. All additions
+  are comments.
+
+  QUICK GLOSSARY
+  --------------
+  Tag / element ... A piece of the page written like <p>text</p>.
+                    The opening tag <p> and closing tag </p> wrap
+                    the content.
+  Attribute ....... Extra settings inside an opening tag, such as
+                    href="..." in <a href="...">.
+  CSS ............. The styling language. It controls colors, sizes,
+                    spacing and layout. It can live in a <style>
+                    block or directly in a tag's style="..." attribute.
+  Class ........... A label you attach to elements (class="card") so
+                    one CSS rule can style all of them at once.
+  Pixel (px) ...... A tiny unit of screen size. 16px is about one
+                    line of body text.
+  Hex color ....... A color written as # plus six characters, such as
+                    #0F5257 (a dark teal).
+
+  THE PAGE AT A GLANCE (top to bottom)
+  ------------------------------------
+    1. Header ............. logo, site name, menu links
+    2. Hero ............... big headline, intro text, picture
+    3. Next up ............ one wide card: the next speaker-series talk
+    4. Explore ............ eight cards linking to other parts of the site
+    5. Latest news ........ one large card with a poster and story
+    6. Footer ............. small links and copyright line
+
+  PLACEHOLDERS STILL TO FILL IN
+  -----------------------------
+    None right now.
+=====================================================================
+-->
+<html lang="en">
+<!-- <html> wraps the entire page. lang="en" tells browsers, search
+     engines and screen readers that the page is written in English. -->
+
+<head>
+  <!-- The <head> holds behind-the-scenes information: the page title,
+       settings, and files to load. Nothing in <head> is drawn on the
+       page itself (except that the title appears in the browser tab). -->
+
+  <!-- Tells the browser to read the text using the "UTF-8" character set,
+       which makes symbols like Σ, π and © display correctly. -->
+  <meta charset="utf-8">
+
+  <!-- The text shown on the browser tab and in search results. -->
+  <title>HOM-SIGMAA homepage, blue-gray</title>
+
+  <!-- The next three lines load JavaScript files (small programs that run
+       in the browser). They are stored in this project's own folder,
+       which is what "./" means ("this folder").
+         react.js and react-dom.js : the React library, which builds pages
+                                     out of reusable pieces.
+         support.js                : helper code for the design-canvas
+                                     preview tool this page was made in.
+       If these files are missing, the page may not display correctly. -->
+  <script src="./vendor/react.js"></script>
+  <script src="./vendor/react-dom.js"></script>
+  <script src="./support.js"></script>
+</head>
+
+<body>
+  <!-- The <body> holds everything that is visible on the page. -->
+
+  <!-- <x-dc> and <helmet> are NOT standard HTML tags. They are custom
+       tags used by the design-canvas tool that produced this file
+       (inferred from the comment near the bottom of the file).
+       Think of <x-dc> as a special wrapper around the whole design.
+       Everything inside it is ordinary HTML. -->
+  <x-dc>
+
+    <!-- <helmet> is a custom container for things that belong in the
+         page's <head>, namely the font link and the style rules below. -->
+    <helmet>
+
+      <!-- Loads two free fonts from Google Fonts over the internet:
+             Fraunces (an elegant serif used for headings)
+             Inter    (a clean sans-serif used for body text)
+           The numbers after each name (400, 500, 600) are the font
+           weights: 400 = regular, 500 = medium, 600 = semi-bold.
+           "&amp;" is how HTML writes the "&" symbol inside a link.
+           display=swap means: show text in a backup font right away,
+           then swap in the real font once it has downloaded. -->
+      <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=Inter:wght@400;500;600&amp;display=swap">
+
+      <!-- Everything inside <style> is CSS: the rules for how the page
+           looks. Each rule has the form:
+               selector { property: value; }
+           The selector says WHICH elements to style; each property:value
+           line says HOW. -->
+      <style>
+        /* ---------- Base ---------- */
+
+        /* Styles the <body>. Browsers normally add a small margin
+           around the page edge; this removes it so the background color
+           reaches the edges of the window. */
+        body {
+          margin: 0;
+        }
+
+        /* Styles every link (<a>). All links are dark teal and have
+           no underline by default. */
+        a {
+          color: #0F5257;
+          text-decoration: none;
+        }
+
+        /* "a:hover" means "a link while the mouse is over it".
+           Links become underlined on hover so people can tell they
+           are clickable. */
+        a:hover {
+          text-decoration: underline;
+        }
+
+        /* ---------- Header navigation ---------- */
+
+        /* ".nav a" means "links that sit inside something with
+           class='nav'", which is the menu in the header.
+           These links are near-black, with space around them
+           (padding) to make them easier to click, and a medium
+           font weight. */
+        .nav a {
+          color: #1E2933;
+          padding: 12px 14px;
+          font-size: 15px;
+          font-weight: 500;
+        }
+
+        /* ---------- Cards ---------- */
+
+        /* ".card" styles every element with class="card". A card is a
+           box with a cream background, thin border and rounded corners. */
+        .card {
+          /* position: relative lets the decorations below (the colored
+             bar and big symbol) be placed relative to this card. */
+          position: relative;
+          /* Anything that would stick out of the card is hidden, so the
+             big faded symbol gets clipped at the card's edge. */
+          overflow: hidden;
+          background: #FFFCF5;                 /* cream */
+          border: 1px solid #B3C0C7;           /* thin blue-gray outline */
+          border-radius: 12px;                 /* rounded corners */
+          /* Space between the card's edge and its content:
+             top 26px, left/right 22px, bottom 22px. */
+          padding: 26px 22px 22px;
+          /* Two soft shadows layered together to make the card look
+             slightly raised off the page. */
+          box-shadow: 0 1px 0 rgba(30, 41, 51, .06),
+                      0 12px 24px -16px rgba(30, 41, 51, .35);
+          /* When the card changes (on hover), animate the change over
+             0.18 seconds instead of jumping instantly. */
+          transition: transform .18s, box-shadow .18s, border-color .18s;
+        }
+
+        /* "::before" creates an extra invisible-until-styled piece
+           inside the card, placed before its content. Here it becomes
+           a colored strip across the top edge of the card. */
+        .card::before {
+          content: "";                 /* required to make it appear */
+          position: absolute;          /* placed freely inside the card */
+          left: 0;
+          right: 0;                    /* left + right = full width */
+          top: 0;
+          height: 5px;
+          /* var(--c, #0F5257) means: use the card's accent color
+             (called --c), or dark teal if none has been set.
+             See the "accent colors" rules below. */
+          background: var(--c, #0F5257);
+        }
+
+        /* "::after" creates another extra piece, placed after the
+           content. Here it is the large, very faint math symbol
+           (π, ∑, ∫ ...) in the bottom-right corner of each card. */
+        .card::after {
+          content: var(--g);           /* the symbol; set per card below */
+          position: absolute;
+          right: 14px;
+          bottom: -26px;               /* negative = partly off the card,
+                                          so it gets clipped */
+          font-family: Fraunces, serif;
+          font-size: 130px;
+          line-height: 1;
+          color: var(--c, #0F5257);
+          opacity: .1;                 /* 10% visible, so it is faint */
+          pointer-events: none;        /* clicks pass through to the card */
+        }
+
+        /* ".card > *" means "every element directly inside a card".
+           This lifts the real content above the faint symbol so the
+           symbol never covers text. */
+        .card > * {
+          position: relative;
+          z-index: 1;                  /* higher number = drawn on top */
+        }
+
+        /* Styles icons (<svg>) that sit directly inside a card:
+           a tinted rounded square behind the icon, with the icon's
+           line colored in the card's accent color. */
+        .card > svg {
+          box-sizing: content-box;     /* padding is added around the icon
+                                          rather than shrinking it */
+          padding: 10px;
+          border-radius: 10px;
+          background: var(--t, #DCEBEA);   /* light tint of accent color */
+          stroke: var(--c, #0F5257);       /* icon line color */
+        }
+
+        /* Card accent colors cycle teal, rust, indigo
+           (--c = accent, --t = tint behind icons).
+
+           Names starting with "--" are CSS VARIABLES: labels that hold
+           a value so it can be reused. Each card sets its own --c and
+           --t, and the rules above read them.
+
+           ":nth-child(3n+1)" means "the 1st, 4th, 7th ... child" in
+           its group; "3n+2" is the 2nd, 5th, 8th ...; "3n" is the
+           3rd, 6th, 9th .... So the colors repeat in a pattern of
+           three without needing a class on every card. */
+        .card:nth-child(3n+1) { --c: #0F5257; --t: #DCEBEA; }   /* teal   */
+        .card:nth-child(3n+2) { --c: #8C4A10; --t: #F3E3D0; }   /* rust   */
+        .card:nth-child(3n)   { --c: #2F3E78; --t: #E1E5F3; }   /* indigo */
+
+        /* Corner symbol for each card (--g).
+           ":nth-child(1)" means "the first card in its group", and so
+           on. Each card gets its own Greek or math symbol. */
+        .card:nth-child(1) { --g: "π"; }
+        .card:nth-child(2) { --g: "∑"; }
+        .card:nth-child(3) { --g: "∫"; }
+        .card:nth-child(4) { --g: "√"; }
+        .card:nth-child(5) { --g: "Δ"; }
+        .card:nth-child(6) { --g: "∞"; }
+        .card:nth-child(7) { --g: "∂"; }
+        .card:nth-child(8) { --g: "θ"; }
+
+        /* In the "Explore HOM-SIGMAA" grid every card uses the rust
+           accent (the same colors as the Governance card), instead of
+           cycling teal, rust, indigo. */
+        .explore-grid > .card:nth-child(n) { --c: #8C4A10; --t: #F3E3D0; }
+
+        /* Cards that are links lift on hover.
+           The comma means the rule applies to either selector:
+             a.card           : a link that is also a card
+             .card.has-action : a card containing a button
+           On hover the card moves up 3px, its border takes the accent
+           color, and its shadow grows, which gives a "lifting" effect. */
+        a.card:hover,
+        .card.has-action:hover {
+          transform: translateY(-3px);   /* negative Y = move upward */
+          border-color: var(--c);
+          box-shadow: 0 1px 0 rgba(30, 41, 51, .06),
+                      0 18px 28px -16px rgba(30, 41, 51, .45);
+          text-decoration: none;         /* no underline on the whole card */
+        }
+
+        /* ":focus-visible" applies when someone navigates with the
+           keyboard (Tab key) and lands on a card link. A visible outline
+           shows where they are. This is an accessibility feature. */
+        a.card:focus-visible {
+          outline: 2px solid #0F5257;
+          outline-offset: 3px;           /* gap between card and outline */
+        }
+
+        /* ---------- Small label above headings ---------- */
+
+        /* ".eyebrow" is the small uppercase label seen above headings,
+           such as "NEXT UP" or "MATHEMATICAL ASSOCIATION OF AMERICA". */
+        .eyebrow {
+          font-size: 12px;
+          letter-spacing: .08em;         /* extra space between letters */
+          text-transform: uppercase;     /* display in capitals */
+          font-weight: 600;
+          color: #8C4A10;                /* rust */
+          margin: 0 0 10px;              /* 10px of space below */
+        }
+
+        /* ---------- Timeline ("This year at a glance") ---------- */
+
+        /* ".timeline" uses CSS Grid, a layout system that arranges items
+           in rows and columns.
+             repeat(auto-fit, minmax(140px, 1fr)) means: make as many
+             columns as will fit, each at least 140px wide, and share
+             any leftover space equally ("1fr" = one equal share).
+           On a narrow phone the items wrap onto more rows.
+           row-gap is the vertical space between rows. */
+        .timeline {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+          row-gap: 24px;
+        }
+
+        /* One event in the timeline. Top padding leaves room for the
+           line and dot that are drawn above the text. */
+        .tl-item {
+          position: relative;
+          padding-top: 30px;
+          text-align: center;
+        }
+
+        /* Connecting line, drawn as a segment across each item.
+           A 2px-tall teal bar across the full width of every item;
+           placed side by side they look like one continuous line. */
+        .tl-item::before {
+          content: "";
+          position: absolute;
+          top: 9px;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: #0F5257;
+        }
+
+        /* So the line does not stick out past the first and last dots:
+           the first item's line starts at its middle (50%) and the
+           last item's line stops at its middle. */
+        .tl-item:first-child::before { left: 50%; }
+        .tl-item:last-child::before  { right: 50%; }
+
+        /* Dot on the line (--d sets its color).
+           A 14px square with border-radius: 50% becomes a circle.
+           left: 50% plus margin-left: -7px centers it exactly
+           (7px is half of 14px). */
+        .tl-item::after {
+          content: "";
+          position: absolute;
+          top: 3px;
+          left: 50%;
+          width: 14px;
+          height: 14px;
+          margin-left: -7px;
+          border-radius: 50%;
+          background: var(--d, #0F5257);
+        }
+
+        /* Items marked class="tl-item alt" get a rust dot instead of
+           teal. They are used for newsletters and MathFest, to set
+           them apart from talks. */
+        .tl-item.alt { --d: #8C4A10; }
+
+        /* Text styles inside a timeline item: the date (bold, larger),
+           the kind of event (small capitals) and a short description. */
+        .tl-date  { font-weight: 600; font-size: 16px; margin: 0; }
+        .tl-kind  { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; margin: 2px 0 0; color: #0F5257; }
+        /* The "kind" label also turns rust on the alternate items. */
+        .tl-item.alt .tl-kind { color: #8C4A10; }
+        .tl-what  { font-size: 14px; color: #46515C; margin: 2px 0 0; }
+
+        /* ---------- Small action button inside a card ---------- */
+
+        /* ".btn-sm" is the small pill-shaped button (for example
+           "Apply for a grant"). It is really a link styled to look like
+           a button. A very large border-radius (999px) rounds the ends
+           completely into a "pill" shape. */
+        .btn-sm {
+          display: inline-flex;          /* lets us center its text neatly */
+          align-items: center;           /* vertical centering */
+          min-height: 36px;
+          padding: 0 16px;               /* 0 top/bottom, 16px left/right */
+          border-radius: 999px;
+          background: var(--c, #0F5257); /* card's accent color */
+          color: #FFFCF5;                /* cream text */
+          font-weight: 600;
+          font-size: 14px;
+        }
+
+        /* On hover: remove the underline and brighten the button
+           15% so it feels responsive. */
+        .btn-sm:hover {
+          text-decoration: none;
+          filter: brightness(1.15);
+        }
+
+        /* Keyboard-focus outline, same idea as for cards. */
+        .btn-sm:focus-visible {
+          outline: 2px solid var(--c, #0F5257);
+          outline-offset: 3px;
+        }
+
+        /* ---------- Buttons ---------- */
+
+        /* ".btn" is the larger rectangular button used in the hero
+           section. Its colors are set on each button individually in
+           the HTML below; this rule only sets shared size and shape.
+           44px is the minimum comfortable tap-target height on phones. */
+        .btn {
+          display: inline-flex;
+          align-items: center;
+          min-height: 44px;
+          padding: 0 20px;
+          border-radius: 8px;
+          font-weight: 600;
+          font-size: 15px;
+        }
+
+        /* Header logo block: Σ circle on the left, the two title lines
+           centered over the middle of the page. The Σ is sized to match
+           the height of the two lines (about 80px). */
+        .brand {
+          display: grid;
+          grid-template-columns: 1fr auto 1fr;
+          align-items: center;
+          column-gap: 16px;
+          color: #1E2933;
+        }
+        .plain, .plain:hover { color: inherit; text-decoration: none; }
+        .brand .sigma {
+          justify-self: end;
+          width: 110px;
+          height: 110px;
+          border-radius: 50%;
+          background: #0F5257;
+          color: #FFFCF5;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-family: Fraunces, serif;
+          font-size: 60px;
+        }
+        .brand .sigma-right { justify-self: start; }
+        .brand .brand-text { text-align: center; }
+        @media (max-width: 1000px) {
+          .brand { grid-template-columns: 1fr; justify-items: center; row-gap: 8px; }
+          .brand .sigma { justify-self: center; }
+          .brand .sigma-right { display: none; }
+        }
+
+        /* ---------- Knowls (click-to-expand text) ---------- */
+        .knowl { margin: 14px 0 0; }
+        .knowl summary { display: inline-block; cursor: pointer; color: #0F5257; font-weight: 600; font-size: 18px; list-style: none; }
+        .knowl summary::-webkit-details-marker { display: none; }
+        .knowl summary::before { content: "\25B8\00a0"; }
+        .knowl[open] summary::before { content: "\25BE\00a0"; }
+        .knowl summary:hover { text-decoration: underline; }
+        .knowl summary:focus-visible { outline: 2px solid #0F5257; outline-offset: 3px; border-radius: 3px; }
+        .knowl-content { margin: 10px auto 0; max-width: 820px; padding: 12px 16px; text-align: left; white-space: pre-wrap; border-left: 4px solid var(--c, #0F5257); background: #F3EEDF; border-radius: 0 8px 8px 0; }
+      </style>
+    </helmet>
+
+    <!-- ===== PAGE WRAPPER =====
+         A <div> is a generic box with no built-in appearance. This one
+         surrounds the whole page and sets the defaults:
+           background  : pale blue-gray
+           color       : near-black text
+           font-family : Inter, falling back to the device's standard
+                         font (system-ui, then sans-serif) if Inter
+                         cannot load
+           line-height : 1.55 = line spacing of 1.55 times the text
+                         size, which keeps paragraphs easy to read
+           min-height  : at least as tall as the window
+         Styles written in a tag's style="..." attribute apply only to
+         that one element. -->
+    <div style="
+        background: #D5DEE2;
+        color: #1E2933;
+        font-family: Inter, system-ui, sans-serif;
+        line-height: 1.55;
+        min-height: 100%;">
+
+
+      <!-- ================= HEADER =================
+           <header> marks the top banner of the page. Using the proper
+           tag (instead of a plain <div>) helps screen readers and search
+           engines understand the page structure. A thin line along its
+           bottom edge separates it from the content. -->
+      <header style="border-bottom: 1px solid #B3C0C7;">
+        <div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px 12px;">
+
+          <!-- Logo and site name. A three-column grid puts the title
+               lines in the exact center of the page, with a Σ circle on
+               each side. The Σ circles are the same height as the text.
+               On narrow screens (see ".brand" rules in the style section)
+               the Σ moves above the text. Only the second subtitle line
+               is a link (to maa.org), shown in plain text style. -->
+          <div class="brand">
+            <span class="sigma">Σ</span>
+            <span class="brand-text">
+              <span style="display: block; font-family: Fraunces, serif; font-weight: 600; font-size: 40px; line-height: 1.1;">HOM-SIGMAA</span>
+              <span style="display: block; font-size: 24px; color: #46515C; font-weight: 600;">
+                The History of Mathematics Special Interest Group of the<br>
+                <a class="plain" href="https://maa.org">The Mathematical Association of America</a>
+              </span>
+            </span>
+            <span class="sigma sigma-right" aria-hidden="true">Σ</span>
+          </div>
+        </div>
+
+        <!-- Menu bar: a full-width line above it duplicates the line
+             along the bottom of the header. -->
+        <div style="border-top: 1px solid #B3C0C7;">
+          <nav class="nav" style="max-width: 1160px; margin: 0 auto; padding: 4px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center;">
+            <a href="./assets/Charter/HOMCharter.html" style="font-family: Fraunces, serif; font-weight: 600; font-size: 33px; color: #0F5257;">Our Charter</a>
+          </nav>
+        </div>
+      </header>
+
+
+      <!-- ================= HERO =================
+           The "hero" is the large opening area at the top of a page.
+           <section> marks a themed group of content.
+           This one is a two-column grid: text on one side, picture on
+           the other.
+             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))
+               = put as many columns as fit (each at least 300px wide).
+               On a wide screen: two columns side by side. On a phone:
+               they stack into one column automatically.
+             gap: 40px           space between the columns
+             align-items: center vertically centers each column's content
+             padding: 64px top, 24px sides, 48px bottom -->
+      <section style="
+          max-width: 1160px;
+          margin: 0 auto;
+          padding: 64px 24px 48px;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 40px;
+          align-items: stretch;">
+
+        <!-- Description and quote (the first column). It stretches to the
+             height of the picture: the description stays at the top and
+             the quote sits at the bottom, with the extra space between
+             them. padding-bottom leaves room for the picture's caption,
+             so the quote ends level with the bottom of the image. -->
+        <div style="display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 32px;">
+
+          <!-- Description, at the top, in the large serif style. -->
+          <p style="font-family: Fraunces, serif; font-weight: 600; font-size: 24px; line-height: 1.1; margin: 0;">
+            HOM-SIGMAA is the History of Mathematics Special Interest Group of the MAA. Join for virtual talks, teaching resources, small grants, and a community of people who care about the history of mathematics.
+          </p>
+
+          <!-- <h1> is the page's main headline: the Glaisher quote, at
+               the bottom, in the smaller gray text style. -->
+          <h1 style="font-size: 20px; font-weight: 600; color: #46515C; margin: 18px 0 0; max-width: 540px;">I am sure that no subject loses more than mathematics by any attempt to dissociate it from its history.<br/><span style="display: block; text-align: center; margin-top: 10px;"><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Glaisher/" target="_blank" rel="noopener noreferrer" class="plain">— J. W. L. Glaisher</a></span></h1>
+
+        </div>
+
+        <!-- Hero image (the second column).
+             <img> displays a picture loaded from the web address in src.
+             alt is a text description for screen readers and for when
+             the image fails to load.
+             Style notes:
+               width: 100% + max-width: 520px  fill the column but never
+                                               exceed 520px
+               aspect-ratio: 3/2               keep a 3-wide-by-2-tall shape
+               object-fit: cover               crop (rather than stretch)
+                                               the picture to fill that shape
+               justify-self: center            center it in its column
+               border-radius / border          rounded corners, thin outline -->
+        <figure style="width: 100%; max-width: 520px; margin: 0; justify-self: center;">
+          <img src="./assets/HOMSIG_Whimsy.png"
+               alt="Emmy Noether, René Descartes, Isaac Newton, and Albert Einstein in period dress reading HOMSIGMAA News in front of a chalkboard covered in equations"
+               style="width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 10px; border: 1px solid #D9D0BE;">
+          <figcaption style="margin-top: 10px; text-align: center; font-size: 15px; line-height: 1.45; color: #46515C;">
+            <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Noether_Emmy/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Emmy Noether</a>
+            · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">René Descartes</a>
+            · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Newton/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Isaac Newton</a>
+            · <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Einstein/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Albert Einstein</a>
+          </figcaption>
+        </figure>
+      </section>
+
+
+      <!-- ================= NEXT UP IN VIRTUAL SPEAKER SERIES =================
+           A centered heading above one wide card showing the next talk. -->
+      <section style="max-width: 1160px; margin: 0 auto; padding: 16px 24px 48px;">
+        <h2 style="font-family: Fraunces, serif; font-weight: 600; font-size: 38px; line-height: 1.15; text-align: center; color: #0F5257; margin: 0 0 22px;">Next Up In The <a href="./hom-speaker-series.html">Virtual Speaker Series</a></h2>
+
+        <!-- Grid holding the single card, one column wide. -->
+        <div style="
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;">
+
+          <!-- Next talk card (fills the full width).
+               class="card" applies the card styling. -->
+          <div class="card" style="text-align: center;">
+            <h3 style="font-family: Fraunces, serif; font-size: 34px; line-height: 1.15; margin: 0 0 8px;">Terika Harris</h3>
+            <p style="margin: 0; font-size: 20px; color: #46515C;">
+              Teachers College, Columbia University<br>
+              Dec 11, 2026 · 2:00 PM ET
+            </p>
+
+            <!-- Knowls: click to expand in place. The text is read from
+                 the file named in data-src the first time it is opened. -->
+            <details class="knowl" data-src="./assets/NextVirtualTalk/Title.txt">
+              <summary>Title</summary>
+              <div class="knowl-content">Loading…</div>
+            </details>
+            <details class="knowl" data-src="./assets/NextVirtualTalk/Abstract.txt">
+              <summary>Abstract</summary>
+              <div class="knowl-content">Loading…</div>
+            </details>
+            <p style="margin: 24px 0 0; font-size: 20px;">
+              <a class="btn-sm" href="https://msu.zoom.us/j/94740679958" style="--c: #0F5257; margin-right: 8px;">Join on Zoom (passcode: Cardano)</a>
+              (<a href="https://msu.zoom.us/j/94740679958">https://msu.zoom.us/j/94740679958</a>)
+            </p>
+          </div>
+
+
+        </div>
+      </section>
+
+
+      <!-- ================= LATEST NEWS =================
+           One large card with a picture on the left and a story on
+           the right. -->
+      <section style="max-width: 1160px; margin: 0 auto; padding: 0 24px 56px;">
+        <p class="eyebrow">Latest news</p>
+
+        <!-- Style notes for this card:
+               --c: #8C4A10   forces the rust accent color (overriding the
+                              automatic teal/rust/indigo cycle)
+               --g: ''        no faint corner symbol
+               display: flex  places the image and text side by side
+               flex-wrap      lets the text drop below the image on narrow
+                              screens
+               gap: 40px      space between image and text
+               align-items: stretch  both columns are the same height -->
+        <div class="card" style="
+            --c: #8C4A10;
+            --g: '';
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: stretch;
+            padding: 34px 30px 30px;">
+
+          <!-- Poster image (stays at top of its column).
+               It is shown up to 360px wide. height: auto keeps its
+               proportions. flex: 0 0 auto means "do not grow or shrink
+               to fit". align-self: flex-start keeps it at the top
+               instead of stretching to the height of the text. -->
+          <img src="./assets/PhilBlauPoster.png"
+               alt="Vintage movie-style poster for Road to Insolvability, starring Paolo Ruffini and Niels Abel, a Phil Blau production"
+               style="
+                  display: block;
+                  width: 100%;
+                  max-width: 360px;
+                  height: auto;
+                  flex: 0 0 auto;
+                  align-self: flex-start;
+                  border-radius: 8px;
+                  border: 1px solid #D9D0BE;">
+
+          <!-- Text column. It is itself a flex container, but stacked
+               top to bottom (flex-direction: column) with 20px between
+               items.
+                 flex: 1 1 380px  prefers 380px wide but can grow to fill
+                                  the space or shrink if needed
+                 min-width: 0     lets long text wrap instead of forcing
+                                  the column wider -->
+          <div style="
+              flex: 1 1 380px;
+              min-width: 0;
+              display: flex;
+              flex-direction: column;
+              gap: 20px;">
+
+            <!-- News headline. -->
+            <h3 style="
+                font-family: Fraunces, serif;
+                font-weight: 600;
+                font-size: 46px;
+                line-height: 1.1;
+                margin: 0;">After MathFest 2026 in Boston</h3>
+
+            <!-- News summary paragraph. -->
+            <p style="margin: 0; font-size: 22px; line-height: 1.55; color: #46515C;">
+              HOM-SIGMAA helped student Simran Adnani, a rising 8th grader from the Roeper School in Michigan, travel to MathFest, where she presented a poster titled "No Odd Perfect Squares are Perfect Numbers."
+            </p>
+
+            <!-- Links, centered. justify-content: center centers them
+                 horizontally in the row. The first two open PDF files
+                 (the student's reflections and her poster); the third
+                 goes to the newsletters page. -->
+            <p style="
+                margin: 0;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+                font-size: 18px;">
+              <a href="./assets/SimranAddnani-Reflections-from-My-First-MathFest.pdf"
+                 style="font-weight: 600;">Read her reflections</a>
+              <a href="./assets/MAA-MathFest-Perfect-Numbers.pdf"
+                 style="font-weight: 600;">View her slides</a>
+            </p>
+
+            <!-- Pushed to the bottom of the card (margin-top: auto).
+                 In a column-style flex container, an "auto" margin
+                 absorbs all the spare space above this paragraph, which
+                 pushes it down to the bottom edge. -->
+            <p style="margin: auto 0 0; font-size: 22px; line-height: 1.55; color: #46515C;">
+              Phil Blau's talk, Road to Insolvability, came with its own movie-style poster, starring Paolo Ruffini and Niels Abel.
+            </p>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ================= EXPLORE (eight link cards) =================
+           A grid of eight cards, each pointing to a different part of
+           the HOM-SIGMAA site. Two kinds of card are used:
+             1. A <div class="card has-action">: the card itself is not
+                a link; it contains a heading link plus a button.
+             2. An <a class="card">: the ENTIRE card is one big link, so
+                clicking anywhere on it follows the link.
+           Because they are the 1st to 8th children, the CSS gives each
+           a different corner symbol (π ∑ ∫ √ Δ ∞ ∂ θ) and cycles the
+           accent colors teal, rust, indigo. -->
+      <section style="max-width: 1160px; margin: 0 auto; padding: 16px 24px 56px;">
+        <!-- <h2> is a second-level heading (below the main <h1>). -->
+        <h2 style="
+            font-family: Fraunces, serif;
+            font-weight: 600;
+            font-size: 30px;
+            margin: 0 0 20px;">Explore HOM-SIGMAA</h2>
+
+        <!-- Grid for the eight cards: columns at least 240px wide. -->
+        <div class="explore-grid" style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;">
+
+          <!-- Card 1: Speaker series (card with action button).
+               Icon: a microphone (rounded body plus stand). -->
+          <div class="card has-action" style="color: #1E2933;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                 stroke="#0F5257" stroke-width="1.8" aria-hidden="true">
+              <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+              <path d="M5 11a7 7 0 0014 0M12 18v3"></path>
+            </svg>
+            <h3 style="font-family: Fraunces, serif; font-size: 20px; margin: 10px 0 4px;">
+              <a href="./hom-speaker-series.html" style="color: #1E2933;">Speaker series</a>
+            </h3>
+            <p style="margin: 0; color: #46515C;">Upcoming talks and a growing archive.</p>
+            <p style="margin: 14px 0 0;">
+              <a class="btn-sm" href="hom-speaker-form.html">Suggest a speaker</a>
+            </p>
+          </div>
+
+          <!-- Card 2: Newsletters (card with action button).
+               The heading opens the latest issue; the button opens the
+               newsletter archive. Icon: a page with three lines of text. -->
+          <div class="card has-action" style="color: #1E2933;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                 stroke="#0F5257" stroke-width="1.8" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <path d="M8 9h8M8 13h8M8 17h5"></path>
+            </svg>
+            <h3 style="font-family: Fraunces, serif; font-size: 20px; margin: 10px 0 4px;">
+              <a href="./assets/Newsletters/2026b-HOM-SIGMAA-News.pdf" style="color: #1E2933;">View the latest newsletter</a>
+            </h3>
+            <p style="margin: 0; color: #46515C;">September 2026 issue.</p>
+            <p style="margin: 14px 0 0;">
+              <a class="btn-sm" href="./hom-newsletters.html">Newsletter archive</a>
+            </p>
+          </div>
+
+          <!-- Card 3: Teaching resources (whole card is a link).
+               Icon: an open book. -->
+          <a href="./hom-resources.html"
+             class="card" style="color: #1E2933; display: block;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                 stroke="#0F5257" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"></path>
+            </svg>
+            <h3 style="font-family: Fraunces, serif; font-size: 20px; margin: 10px 0 4px;">Teaching resources</h3>
+            <p style="margin: 0; color: #46515C;">Course outlines and library lists from members.</p>
+          </a>
+
+          <!-- Card 4: Small grants (card with action button).
+               Icon: a medal (circle plus ribbon). -->
+          <div class="card has-action" style="color: #1E2933;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                 stroke="#0F5257" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="9" r="6"></circle>
+              <path d="M9 14l-2 7 5-3 5 3-2-7"></path>
+            </svg>
+            <h3 style="font-family: Fraunces, serif; font-size: 20px; margin: 10px 0 4px;">
+              <a href="./hom-sigmaa-grants.html" style="color: #1E2933;">Small grants</a>
+            </h3>
+            <p style="margin: 0; color: #46515C;">Student travel and classroom grants.</p>
+            <p style="margin: 14px 0 0;">
+              <a class="btn-sm" href="./hom-sigmaa-grants.html">Apply for a grant</a>
+            </p>
+          </div>
+
+          <!-- Card 5: Events calendar (card with action button).
+               This one leaves the HOM-SIGMAA site; it opens a separate
+               calendar site hosted on GitHub (the card text says so).
+               Icon: a calendar (box, header line, two binder rings). -->
+          <div class="card has-action" style="color: #1E2933;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                 stroke="#0F5257" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+              <path d="M3 10h18M8 3v4M16 3v4"></path>
+            </svg>
+            <h3 style="font-family: Fraunces, serif; font-size: 20px; margin: 10px 0 4px;">
+              <a href="https://ecb5.github.io/MathHistCalendar/" style="color: #1E2933;">Events calendar</a>
+            </h3>
+            <p style="margin: 0; color: #46515C;">History of mathematics events. Opens a separate site.</p>
+            <!-- Opens the event report form (hom-event-form.html) from the same folder. -->
+            <p style="margin: 14px 0 0;">
+              <a class="btn-sm" href="hom-event-form.html">Let us know of an upcoming event</a>
+            </p>
+          </div>
+
+          <!-- Card 6: MAA Connect (whole card is a link).
+               Leads to the HOM-SIGMAA community page on the MAA's
+               members-only discussion site; the card text warns that
+               an MAA login is required.
+               Icon: two people. -->
+          <a href="https://connect.maa.org/communities/community-home?CommunityKey=09755475-2983-4bce-9f02-97b88970bf49"
+             class="card" style="color: #1E2933; display: block;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                 stroke="#0F5257" stroke-width="1.8" aria-hidden="true">
+              <circle cx="9" cy="8" r="3.5"></circle>
+              <path d="M2 20a7 7 0 0114 0M16 5a3.5 3.5 0 010 6M18 14a6 6 0 013 6"></path>
+            </svg>
+            <h3 style="font-family: Fraunces, serif; font-size: 20px; margin: 10px 0 4px;">MAA Connect</h3>
+            <p style="margin: 0; color: #46515C;">Join the conversation. MAA login required.</p>
+          </a>
+
+          <!-- Card 7: Student paper contest (whole card is a link).
+               Icon: a pencil. -->
+          <a href="./hom-student-paper-contest.html"
+             class="card" style="color: #1E2933; display: block;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                 stroke="#0F5257" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"></path>
+            </svg>
+            <h3 style="font-family: Fraunces, serif; font-size: 20px; margin: 10px 0 4px;">Student paper contest</h3>
+            <p style="margin: 0; color: #46515C;">Past winners, 2004 to 2025. Help us revive the contest.</p>
+          </a>
+
+          <!-- Card 8: HOMSIGMAA Governance (card with action button).
+               Icon: a single person (head circle plus shoulders). -->
+          <div class="card has-action" style="color: #1E2933;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+                 stroke="#0F5257" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 21a8 8 0 0116 0"></path>
+            </svg>
+            <h3 style="font-family: Fraunces, serif; font-size: 20px; margin: 10px 0 4px;">
+              <a href="./HOMSIGMAA_Officers.html" style="color: #1E2933;">HOMSIGMAA Governance</a>
+            </h3>
+            <p style="margin: 0; color: #46515C;">Meet your officers and learn how to serve.</p>
+            <p style="margin: 14px 0 0;">
+              <a class="btn-sm" href="mailto:Ximena.Catepillan@millersville.edu,cjhuffman@pittstate.edu,charles.martiniii@austincc.edu,aedwards@msu.edu,budboman@gmail.com,ashellg@umich.edu?subject=HOM-SIGMAA">Contact the officers</a>
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ================= FOOTER =================
+           <footer> marks the bottom of the page. It uses flex with
+           justify-content: space-between to put the links on the left
+           and the copyright on the right (wrapping on small screens).
+           Text is small (14px) and gray. -->
+      <footer style="
+          max-width: 1160px;
+          margin: 0 auto;
+          padding: 28px 24px;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 12px;
+          font-size: 14px;
+          color: #46515C;">
+        <!-- Right side: copyright notice. The year is typed by hand,
+             so it must be updated manually each year. -->
+        <span style="margin-left: auto;">© 2026 HOM-SIGMAA</span>
+      </footer>
+
+    </div>
+    <!-- End of the page wrapper <div> opened above the header. -->
+  </x-dc>
+
+  <!-- Component script used by the design-canvas preview.
+
+       This is a <script> of an unusual type ("text/x-dc"), so the
+       browser does not run it as ordinary JavaScript. It is read by the
+       design-canvas tool that created the page.
+         class Component extends DCLogic
+             defines a small "component" that builds on the tool's
+             built-in logic.
+         renderVals() { return {}; }
+             is where dynamic values for the page would be supplied.
+             It returns an empty set ({}), meaning this page has no
+             dynamic values: everything shown is typed directly into
+             the HTML above.
+         data-props='{"$preview":{"width":1280,"height":2500}}'
+             tells the preview tool to show the page in a 1280px-wide,
+             2500px-tall frame. It does not affect the live page.
+       In short, you can leave this block alone. -->
+  <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2500}}'>
+    class Component extends DCLogic {
+      renderVals() {
+        return {};
+      }
+    }
+  </script>
+  <script>
+    /* Knowls with a data-src attribute fill themselves with the text of
+       that file the first time they are opened. The listener is attached
+       to the document (in the capture phase, because "toggle" does not
+       bubble) so it also works if the page content is redrawn. */
+    document.addEventListener("toggle", function (e) {
+      var d = e.target;
+      if (!d.matches || !d.matches("details.knowl[data-src]") || !d.open || d.dataset.loaded) return;
+      var box = d.querySelector(".knowl-content");
+      fetch(d.dataset.src)
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (t) { box.textContent = t.trim(); d.dataset.loaded = "1"; })
+        .catch(function () {
+          box.textContent = "";
+          var a = document.createElement("a");
+          a.href = d.dataset.src;
+          a.textContent = "Open the text file directly";
+          box.append("This text could not be loaded here. ", a, ".");
+        });
+    }, true);
+  </script>
+</body>
+
+</html>
