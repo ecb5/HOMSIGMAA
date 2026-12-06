@@ -108,6 +108,11 @@
 <form id="eventForm" novalidate>
   <h1>Classroom Small Grant Application</h1>
 
+  <button type="submit" class="send">Send</button>
+  <p class="note">If the “Send” button (above) doesn’t work for you click the “Render as PDF” button below, and email the resulting pdf file.</p>
+  <button type="button" class="pdf" id="pdfBtn">Render as PDF</button>
+  <p id="status" role="status"></p>
+
   <label>Applicant’s name
     <input type="text" name="applicant" maxlength="300" required>
   </label>
@@ -145,10 +150,6 @@
     <textarea name="additional" rows="4" maxlength="3000"></textarea>
   </label>
 
-  <button type="submit" class="send">Send</button>
-  <p class="note">If the “Send” button (above) doesn’t work for you click the “Render as PDF” button below, and email the resulting pdf file.</p>
-  <button type="button" class="pdf" id="pdfBtn">Render as PDF</button>
-  <p id="status" role="status"></p>
 </form>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>

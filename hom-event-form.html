@@ -109,7 +109,7 @@
   <h1>Report an Upcoming HoM Event</h1>
 
   <button type="submit" class="send">Send to budboman@gmail.com</button>
-  <p class="note">If the “Send” button (above) doesn’t work for you click the “Download” button below, and email the resulting pdf file.</p>
+  <p class="note">If the “Send” button (above) doesn’t work for you click the “Render as PDF” button below, and email the resulting pdf file.</p>
   <button type="button" class="pdf" id="pdfBtn">Render as PDF</button>
   <p id="status" role="status"></p>
 
@@ -183,7 +183,7 @@
   document.getElementById("pdfBtn").addEventListener("click", function () {
     if (!form.checkValidity()) {
       form.reportValidity();
-      statusEl.textContent = "Fill in the required fields, then download the PDF.";
+      statusEl.textContent = "Fill in the required fields, then render the PDF.";
       return;
     }
     if (!window.jspdf) {

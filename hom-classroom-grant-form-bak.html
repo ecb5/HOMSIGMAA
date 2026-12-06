@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classroom Small Grant Application</title>
+<style>
+  :root {
+    --bg: #f3f5f2;
+    --surface: #ffffff;
+    --ink: #1d2a24;
+    --muted: #5a6a62;
+    --line: #c5cfc8;
+    --accent: #1f5c4a;
+    --accent-ink: #ffffff;
+    --focus: #b36a00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141a17;
+      --surface: #1c2420;
+      --ink: #e6ece8;
+      --muted: #9aaba2;
+      --line: #35443c;
+      --accent: #6fcfae;
+      --accent-ink: #0f2019;
+      --focus: #ffb84d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  form {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px;
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  .send {
+    display: block;
+    width: 100%;
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .send:hover { filter: brightness(1.08); }
+  .pdf {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    font: inherit;
+    font-weight: 600;
+    color: #5c1a14;
+    background: #f8d7d4;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .pdf:hover { filter: brightness(0.95); }
+  .note { margin: 0 0 12px; font-size: 0.95rem; color: var(--muted); }
+  label { display: block; margin-bottom: 18px; font-weight: 600; }
+  label small { font-weight: 400; color: var(--muted); }
+  input, textarea, select {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    font: inherit;
+    font-weight: 400;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  textarea { resize: vertical; }
+  input:focus-visible, textarea:focus-visible, select:focus-visible, .send:focus-visible, .pdf:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+  #status { margin: 0 0 20px; color: var(--muted); min-height: 1.5em; }
+</style>
+</head>
+<body>
+
+<form id="eventForm" novalidate>
+  <h1>Classroom Small Grant Application</h1>
+
+  <label>Applicant’s name
+    <input type="text" name="applicant" maxlength="300" required>
+  </label>
+
+  <label>Email address
+    <input type="email" name="email" maxlength="300" required>
+  </label>
+
+  <label>Phone number
+    <input type="tel" name="phone" maxlength="300">
+  </label>
+
+  <label>School or institution
+    <input type="text" name="institution" maxlength="300">
+  </label>
+
+  <label>Course or courses where the items will be used
+    <input type="text" name="course" maxlength="300">
+  </label>
+
+  <label>Items you would like to purchase
+    <small>For example, a classroom set of abaci or materials for a historical model.</small>
+    <textarea name="items" rows="4" maxlength="3000"></textarea>
+  </label>
+
+  <label>Estimated total cost
+    <input type="text" name="cost" maxlength="300">
+  </label>
+
+  <label>How will these items help students learn the history of mathematics?
+    <textarea name="purpose" rows="4" maxlength="3000"></textarea>
+  </label>
+
+  <label>Additional information
+    <textarea name="additional" rows="4" maxlength="3000"></textarea>
+  </label>
+
+  <button type="submit" class="send">Send</button>
+  <p class="note">If the “Send” button (above) doesn’t work for you click the “Render as PDF” button below, and email the resulting pdf file.</p>
+  <button type="button" class="pdf" id="pdfBtn">Render as PDF</button>
+  <p id="status" role="status"></p>
+</form>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  var RECIPIENT = "GrantsManager@email.com";
+  var form = document.getElementById("eventForm");
+  var statusEl = document.getElementById("status");
+  var FIELDS = [["Applicant’s name", "applicant"], ["Email address", "email"], ["Phone number", "phone"], ["School or institution", "institution"], ["Course or courses where the items will be used", "course"], ["Items you would like to purchase", "items"], ["Estimated total cost", "cost"], ["How will these items help students learn the history of mathematics?", "purpose"], ["Additional information", "additional"]];
+
+  function values() {
+    return FIELDS.map(function (p) {
+      return [p[0], form.elements[p[1]].value.trim() || "(none)"];
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      statusEl.textContent = "Fill in the required fields, then send again.";
+      return;
+    }
+    var body = values().map(function (p) { return p[0] + ":\r\n" + p[1]; }).join("\r\n\r\n");
+    var subject = "HoM Classroom Grant Application: " + form.elements.applicant.value.trim();
+    window.location.href = "mailto:" + RECIPIENT +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+    statusEl.textContent = "Your email app should open with the details filled in. Press Send there to finish.";
+  });
+
+  document.getElementById("pdfBtn").addEventListener("click", function () {
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      statusEl.textContent = "Fill in the required fields, then render the PDF.";
+      return;
+    }
+    if (!window.jspdf) {
+      statusEl.textContent = "The PDF tool could not load. Check your connection and try again.";
+      return;
+    }
+    var doc = new window.jspdf.jsPDF({ unit: "pt", format: "letter" });
+    var margin = 54, width = doc.internal.pageSize.getWidth() - margin * 2;
+    var bottom = doc.internal.pageSize.getHeight() - margin;
+    var y = margin;
+
+    function line(text, size, style) {
+      doc.setFont("helvetica", style);
+      doc.setFontSize(size);
+      doc.splitTextToSize(text, width).forEach(function (l) {
+        if (y + size > bottom) { doc.addPage(); y = margin; }
+        doc.text(l, margin, y);
+        y += size * 1.4;
+      });
+    }
+
+    line("Classroom Small Grant Application", 20, "bold");
+    y += 10;
+    values().forEach(function (p) {
+      line(p[0], 11, "bold");
+      line(p[1], 11, "normal");
+      y += 8;
+    });
+
+    var slug = form.elements.applicant.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+    doc.save("HoM-classroom-grant-" + (slug || "application") + ".pdf");
+    statusEl.textContent = "Your PDF was created and should be downloading now.";
+  });
+</script>
+</body>
+</html>
