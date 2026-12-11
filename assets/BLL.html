@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>History of Mathematics Resources  Every Library Should Have Access To</title>
+<meta name="claude:search" content="A reading list of history of mathematics books, journals and online resources every library should have, compiled from a HOM SIGMAA listserv inquiry. Includes links to the MAA Basic Library List (BLL) and teaching resources. Looks like a quiet library catalogue page. Also known as a math history bibliography or reference list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #edf0f2;
+  --surface: #f8fafb;
+  --ink: #17232e;
+  --muted: #55646f;
+  --rule: #c4cdd3;
+  --accent: #2b6b57;
+  --accent-ink: #1c4a3c;
+  --serif: "Spectral", Georgia, "Times New Roman", serif;
+  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11181e;
+    --surface: #18222a;
+    --ink: #e6ecf0;
+    --muted: #93a3ae;
+    --rule: #2f3d47;
+    --accent: #6fc4a6;
+    --accent-ink: #8fd6bc;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11181e;
+  --surface: #18222a;
+  --ink: #e6ecf0;
+  --muted: #93a3ae;
+  --rule: #2f3d47;
+  --accent: #6fc4a6;
+  --accent-ink: #8fd6bc;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.page {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+@media (min-width: 52rem) {
+  .page { grid-template-columns: 18rem 1fr; gap: 4rem; padding-top: 5rem; }
+  header { position: sticky; top: 2rem; align-self: start; }
+}
+h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0 0 1rem;
+}
+.source {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--muted);
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 2px solid var(--accent);
+}
+h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+}
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 1.75rem 0 0.5rem;
+}
+section + section { margin-top: 3rem; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 1.25rem 1.5rem;
+}
+.card + .card { margin-top: 1rem; }
+.card p { margin: 0.5rem 0 0; }
+.card p:first-child { margin-top: 0; }
+a {
+  color: var(--accent-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.label { font-weight: 500; }
+.note { color: var(--muted); font-size: 0.95rem; }
+ul.plain { list-style: none; margin: 0; padding: 0; }
+ul.plain li { padding: 0.6rem 0; border-bottom: 1px solid var(--rule); font-family: var(--serif); font-size: 1.1rem; }
+ul.plain li:first-child { border-top: 1px solid var(--rule); }
+ul.links { margin: 0.5rem 0 0; padding-left: 1.1rem; }
+ul.links li { margin: 0.3rem 0; }
+
+.knowl {
+  font: inherit; color: var(--accent-ink); background: none; border: 0; padding: 0;
+  text-align: left; cursor: pointer;
+  border-bottom: 1px dotted var(--accent); line-height: 1.3;
+}
+.knowl:hover { border-bottom-style: solid; }
+.knowl:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.knowl[aria-expanded="true"] { border-bottom-style: solid; font-weight: 600; }
+.knowl-content {
+  margin: 0.6rem 0 0.4rem; padding: 0.75rem 1rem;
+  background: var(--surface); border-left: 3px solid var(--accent);
+  font-family: var(--sans); font-size: 0.95rem; color: var(--ink);
+}
+.knowl-content p { margin: 0; }
+.legend { color: var(--muted); font-size: 0.9rem; margin: 1.25rem 0 0; }
+.knowl-content .knowl-content { background: var(--bg); }
+.knowl-content .row { margin: 0.9rem 0 0; }
+.knowl-content .row:first-child { margin-top: 0; }
+h2 .knowl { border-bottom-width: 2px; }
+.knowl-content .more { margin-top: 0.5rem; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>History of Mathematics Books Every Library Should Have Access To.</h1>
+    <!-- <p class="source">From HOM SIGMAA listserv inquiry</p> -->
+    <!-- <p class="legend">Dotted terms are knowls: click one to expand it in place. Expanded notes are added context, not part of the original list.</p> -->
+  </header>
+
+  <main>
+    <section aria-labelledby="online">
+      <h2 id="online"><button class="knowl" aria-expanded="false" aria-controls="ko">Online Sources and Lists</button></h2>
+      <div class="knowl-content" id="ko" hidden>
+        <p class="row"><button class="knowl" aria-expanded="false" aria-controls="ko1">MAA's BLL (Basic Library List)</button></p>
+        <div class="knowl-content" id="ko1" hidden>
+          <p>The Basic Library List is the MAA's set of recommendations for undergraduate mathematics libraries.</p>
+          <p><a href="https://maa.org/the-basic-library-list-the-basic-library-list-maas-recommendations-for-undergraduate-librariesthe-basic-library-list/">https://maa.org/the-basic-library-list-the-basic-library-list-maas-recommendations-for-undergraduate-librariesthe-basic-library-list/</a></p>
+        </div>
+
+        <p class="row"><button class="knowl" aria-expanded="false" aria-controls="ko2">Some selected resources for using history in teaching mathematics</button></p>
+        <div class="knowl-content" id="ko2" hidden>
+          <ul class="links">
+            <li><a href="https://sites.google.com/view/davidpengelley/history">David Pengelley’s “Teaching With Historical Sources”</a></li>
+          </ul>
+        </div>
+
+        <p class="row"><button class="knowl" aria-expanded="false" aria-controls="ko3">MAA Reviews: History of Mathematics</button></p>
+        <div class="knowl-content" id="ko3" hidden>
+          <p>At <a href="https://maa.org/reviews/">https://maa.org/reviews/</a> choose the topic "History of Mathematics" and you get 752 books listed, many with reviews.</p>
+          <p class="note"><button class="knowl" aria-expanded="false" aria-controls="kr">These are not in the BLL</button>, just all the books on MAA Reviews with the "History of Mathematics" tag.</p>
+          <div class="knowl-content" id="kr" hidden><p>The 752 listed titles are everything tagged "History of Mathematics" on MAA Reviews. Appearing there does not mean a book is on the Basic Library List.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="items">
+      <h2 id="items"><button class="knowl" aria-expanded="false" aria-controls="kbk">Books</button></h2>
+      <div class="knowl-content" id="kbk" hidden>
+      <ul class="plain">
+        <li><button class="knowl" aria-expanded="false" aria-controls="ks">Steen’s Library Recommendations for Undergraduate Mathematics</button><div class="knowl-content" id="ks" hidden><p>Lynn Arthur Steen, <em>Library Recommendations for Undergraduate Mathematics</em> (MAA Reports, No 4).</p><p class="more"><a href="https://openlibrary.org/books/OL8191778M/Library_Recommendations_for_Undergraduate_Mathematics_(Maa_Reports_No_4)">Open Library record</a></p></div></li>
+        <li><button class="knowl" aria-expanded="false" aria-controls="ke">MAA's Euler series</button><div class="knowl-content" id="ke" hidden><p>The MAA Tercentenary Euler Celebration, a five-volume series of books on Leonhard Euler published by the MAA in 2007.</p><p class="more"><a href="https://old.maa.org/node/116771">MAA Review of two volumes in the series</a></p></div></li>
+        <li><button class="knowl" aria-expanded="false" aria-controls="k1">Dunham's Master of Us All</button><div class="knowl-content" id="k1" hidden><p>William Dunham, <em>Euler: The Master of Us All</em>, published by the MAA.</p><p class="more"><a href="https://bookstore.ams.org/DOL/22">Publisher page (MAA Press / AMS)</a></p></div></li>
+        <li><button class="knowl" aria-expanded="false" aria-controls="k2">Dickson's 3-volume history of number theory</button><div class="knowl-content" id="k2" hidden><p>Leonard Eugene Dickson, <em>History of the Theory of Numbers</em>, in three volumes.</p><p class="more"><a href="https://en.wikipedia.org/wiki/History_of_the_Theory_of_Numbers">Overview, with links to all three volumes at the Internet Archive</a></p></div></li>
+        <li><button class="knowl" aria-expanded="false" aria-controls="k3">Newton's Principia</button><div class="knowl-content" id="k3" hidden><p>Isaac Newton's <em>Philosophiae Naturalis Principia Mathematica</em>, first published in 1687.</p><p class="more"><a href="https://www.loc.gov/item/28020872/">Library of Congress copy of the 1687 first edition</a></p></div></li>
+        <li><button class="knowl" aria-expanded="false" aria-controls="k4">Katz' History of Mathematics</button><div class="knowl-content" id="k4" hidden><p>Victor Katz, <em>A History of Mathematics: An Introduction</em>.</p><p class="more"><a href="https://www.pearson.com/en-us/subject-catalog/p/history-of-mathematics-an-introduction-a/P200000007105">Publisher page (Pearson)</a></p></div></li>
+        <li><button class="knowl" aria-expanded="false" aria-controls="k5">Cajori's History of Notation</button><div class="knowl-content" id="k5" hidden><p>Florian Cajori, <em>A History of Mathematical Notations</em>.</p><p class="more"><a href="https://scholar.google.com/scholar?q=%22A+History+of+Mathematical+Notations%22+Cajori">Find copies on Google Scholar</a></p></div></li>
+        <li><button class="knowl" aria-expanded="false" aria-controls="k6">Historia Mathematica</button><div class="knowl-content" id="k6" hidden><p>Journal devoted to the history of mathematics.</p><p class="more"><a href="https://www.mathunion.org/ichm/historia-mathematica">Journal page (International Commission on the History of Mathematics)</a></p></div></li>
+        <li><button class="knowl" aria-expanded="false" aria-controls="k7">Scripta Mathematica</button><div class="knowl-content" id="k7" hidden><p>Journal founded by Jekuthiel Ginsburg, with a strong history-of-mathematics flavor.</p><p class="more"><a href="https://mathshistory.st-andrews.ac.uk/Extras/Scripta_Mathematica">MacTutor history of the journal</a></p></div></li>
+        <li><button class="knowl" aria-expanded="false" aria-controls="k8">Mathematical Tables and other Aids to Computation</button><div class="knowl-content" id="k8" hidden><p>Journal on mathematical tables and computation; it later became <em>Mathematics of Computation</em>.</p><p class="more"><a href="https://www.ams.org/mcom">Mathematics of Computation, with a free archive back to 1943 (AMS)</a></p></div></li>
+        <li><button class="knowl" aria-expanded="false" aria-controls="k9">BSHM Bulletin</button><div class="knowl-content" id="k9" hidden><p>Bulletin of the British Society for the History of Mathematics, published under that name from 2003 to 2018. The journal is now the <em>British Journal for the History of Mathematics</em>.</p><p class="more"><a href="https://www.bshm.ac.uk/journal">Journal page (BSHM)</a></p></div></li>
+        <li><button class="knowl" aria-expanded="false" aria-controls="k10">Isis</button><div class="knowl-content" id="k10" hidden><p>Journal of the History of Science Society, covering the history of science broadly.</p><p class="more"><a href="https://www.journals.uchicago.edu/journal/isis">Journal page (University of Chicago Press)</a></p></div></li>
+        <li><button class="knowl" aria-expanded="false" aria-controls="k11">Osiris</button><div class="knowl-content" id="k11" hidden><p>The History of Science Society's thematic annual volumes.</p><p class="more"><a href="https://www.journals.uchicago.edu/journal/osiris">Journal page (University of Chicago Press)</a></p></div></li>
+        <li><button class="knowl" aria-expanded="false" aria-controls="k12">Archive for History of Exact Sciences</button><div class="knowl-content" id="k12" hidden><p>Springer journal on the history of the mathematical sciences, astronomy and physics.</p><p class="more"><a href="https://link.springer.com/journal/407">Journal page (Springer)</a></p></div></li>
+        <li><button class="knowl" aria-expanded="false" aria-controls="k13">Educational Times</button><div class="knowl-content" id="k13" hidden><p>British periodical that carried a well-known mathematical questions section.</p><p class="more"><a href="https://educational-times.wcu.edu/">Educational Times Database</a></p></div></li>
+        <li><button class="knowl" aria-expanded="false" aria-controls="k14">L'Intermediaire des Mathematiciens</button><div class="knowl-content" id="k14" hidden><p>French journal built around questions and answers from its readers, founded in 1894 by Charles-Ange Laisant and Émile Lemoine.</p><p class="more"><a href="https://en.wikipedia.org/wiki/L%27Interm%C3%A9diaire_des_math%C3%A9maticiens">Overview</a></p></div></li>
+        <li><button class="knowl" aria-expanded="false" aria-controls="k15">Messenger of Mathematics</button><div class="knowl-content" id="k15" hidden><p>British mathematical journal that ran from 1871 to 1929.</p><p class="more"><a href="https://en.wikipedia.org/wiki/Messenger_of_Mathematics">Overview</a></p></div></li>
+        <li><button class="knowl" aria-expanded="false" aria-controls="k16">Biographical Dictionary of Mathematicians</button><div class="knowl-content" id="k16" hidden><p>Multi-volume reference of biographies of mathematicians.</p><p class="more"><a href="https://archive.org/details/biographicaldict01amer">Internet Archive, volume 1 (borrow)</a></p><p class="more"><a href="https://archive.org/details/biographicaldict0002unse_k8v0">Internet Archive, volume 2 (borrow)</a></p></div></li>
+        <li><a href="https://hachettebookgroup.com/titles/reviel-netz/the-archimedes-codex/9780786745388">The Archimedes Codex, by Netz and Noel.</a></li>
+        <li><a href="https://store.doverpublications.com/collections/paperback/products/9780486223322">The Exact Sciences in Antiquity, by Otto Neugebauer.</a></li>
+        <li><a href="https://www.mheducation.com/highered/product/history-mathematics-introduction-burton/M9780073383156.html">The History of Mathematics: An Introduction, by David Burton</a></li>
+      </ul>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+document.addEventListener("click", function (e) {
+  var b = e.target.closest(".knowl");
+  if (!b) return;
+  var box = document.getElementById(b.getAttribute("aria-controls"));
+  var open = b.getAttribute("aria-expanded") === "true";
+  b.setAttribute("aria-expanded", String(!open));
+  box.hidden = open;
+});
+</script>
+</body>
+</html>
